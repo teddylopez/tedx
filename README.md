@@ -44,6 +44,16 @@ EMAIL_USERNAME=you@gmail.com
 EMAIL_PASSWORD=abcd efgh ijkl mnop
 ```
 
+## Analytics
+
+Production loads [Umami Cloud](https://umami.is) (cookie-free) when
+`UMAMI_WEBSITE_ID` is set; see `fly.toml`. Key clicks carry
+`data-umami-event` attributes and show up under Events in the dashboard.
+
+To stop counting your own visits, open any page with `?analytics=off` in
+each browser you use (`?analytics=on` undoes it). This sets Umami's
+`umami.disabled` flag in that browser's local storage.
+
 ## Deployment (fly.io)
 
 The app runs on [fly.io](https://fly.io) as app `tedx` in region `iad`;

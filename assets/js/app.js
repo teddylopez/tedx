@@ -6,7 +6,9 @@
 import { initNavbar, initMobileMenu, initHashScroll } from "./navbar"
 import { initFlash } from "./flash"
 import { initContactForm } from "./contact"
+import { initAnalyticsOptOut } from "./analytics"
 
+initAnalyticsOptOut()
 initNavbar()
 initMobileMenu()
 initHashScroll()
