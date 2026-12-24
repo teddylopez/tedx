@@ -18,11 +18,17 @@ defmodule TedxWeb.Endpoint do
   #
   # gzip is enabled outside dev so the .gz files produced by
   # `mix phx.digest` are served to browsers that accept them.
+  #
+  # only_matching also lets through the fingerprinted copies phx.digest makes
+  # of the top-level icons and manifest (e.g. favicon-<hash>.png), which ~p
+  # links to in production.
   plug Plug.Static,
     at: "/",
     from: :tedx,
     gzip: not code_reloading?,
     only: TedxWeb.static_paths(),
+    only_matching: ~w(favicon apple-touch-icon android-chrome mstile safari-pinned-tab
+                      manifest browserconfig),
     raise_on_missing_only: code_reloading?
 
   # Code reloading can be explicitly enabled under the
