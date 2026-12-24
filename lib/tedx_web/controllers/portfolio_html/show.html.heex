@@ -37,12 +37,16 @@
       <figure class="project-shot">
         <div class="shot-frame">
           <a
-            href={~p"/images/portfolio/#{@project.name <> ".png"}"}
+            href={~p"/images/portfolio/#{@project.name <> ".webp"}"}
             target="_blank"
             rel="noopener"
           >
             <img
-              src={~p"/images/portfolio/#{@project.name <> ".png"}"}
+              src={~p"/images/portfolio/#{@project.name <> ".webp"}"}
+              srcset={"#{~p"/images/portfolio/#{@project.name <> "-860.webp"}"} 860w, #{~p"/images/portfolio/#{@project.name <> ".webp"}"} 1720w"}
+              sizes="(max-width: 900px) 100vw, 860px"
+              width="1720"
+              height="1075"
               alt={"Screenshot of #{@project.title}"}
             />
           </a>
@@ -64,7 +68,7 @@
     <div class="project-pager" role="navigation" aria-label="More projects">
       <.link href={~p"/portfolio/#{@previous.name}"} class="pager-link pager-prev">
         <img
-          src={~p"/images/thumbnails/#{@previous.name <> "_thumb.png"}"}
+          src={~p"/images/thumbnails/#{@previous.name <> "_thumb.webp"}"}
           alt=""
           loading="lazy"
           class="pager-thumb"
@@ -82,7 +86,7 @@
           <span class="pager-title">{@next.title}</span>
         </span>
         <img
-          src={~p"/images/thumbnails/#{@next.name <> "_thumb.png"}"}
+          src={~p"/images/thumbnails/#{@next.name <> "_thumb.webp"}"}
           alt=""
           loading="lazy"
           class="pager-thumb"

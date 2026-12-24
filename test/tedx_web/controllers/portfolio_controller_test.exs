@@ -98,8 +98,9 @@ defmodule TedxWeb.PortfolioControllerTest do
 
   test "every project has its images" do
     for %{name: name} <- PortfolioProjects.all() do
-      assert File.exists?("priv/static/images/thumbnails/#{name}_thumb.png"), "#{name} thumbnail"
-      assert File.exists?("priv/static/images/portfolio/#{name}.png"), "#{name} image"
+      assert File.exists?("priv/static/images/thumbnails/#{name}_thumb.webp"), "#{name} thumbnail"
+      assert File.exists?("priv/static/images/portfolio/#{name}.webp"), "#{name} image"
+      assert File.exists?("priv/static/images/portfolio/#{name}-860.webp"), "#{name} small image"
     end
   end
 end

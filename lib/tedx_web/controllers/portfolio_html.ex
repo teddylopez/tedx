@@ -22,7 +22,7 @@ defmodule TedxWeb.PortfolioHTML do
       >
         <span class="work-thumb">
           <img
-            src={~p"/images/thumbnails/#{@project.name <> "_thumb.png"}"}
+            src={~p"/images/thumbnails/#{@project.name <> "_thumb.webp"}"}
             alt=""
             loading={if @eager, do: "eager", else: "lazy"}
           />

@@ -16,7 +16,9 @@ defmodule TedxWeb.Home.AboutMe do
           <div class="image-box">
             <div class="image-wrapper">
               <img
-                src={~p"/images/trophy.jpg"}
+                src={~p"/images/trophy.webp"}
+                width="800"
+                height="803"
                 alt="Ted López with the Washington Nationals' 2019 World Series trophy"
               />
             </div>

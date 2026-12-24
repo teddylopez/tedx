@@ -18,7 +18,7 @@ defmodule TedxWeb.Home.Carousel do
         </div>
         <div id="slider">
           <figure>
-            <img :for={image <- @images} src={~p"/images/carousel/#{image <> ".png"}"} alt="" />
+            <img :for={image <- @images} src={~p"/images/carousel/#{image <> ".webp"}"} alt="" />
           </figure>
         </div>
       </div>

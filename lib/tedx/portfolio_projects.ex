@@ -3,8 +3,8 @@ defmodule Tedx.PortfolioProjects do
   Portfolio projects shown on /portfolio, in display order.
 
   Each project's `name` is its URL slug and the base name of its images:
-  `priv/static/images/thumbnails/<name>_thumb.png` and
-  `priv/static/images/portfolio/<name>.png`.
+  `priv/static/images/thumbnails/<name>_thumb.webp` (600px wide) and
+  `priv/static/images/portfolio/<name>.webp` (1720px) plus `<name>-860.webp`.
 
   `demo` is the live demo's URL, `:offline` for demos that went down with
   Heroku's free plans (the old URLs are in git history; worth reviving),
