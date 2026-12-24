@@ -32,16 +32,6 @@
             Source code <span aria-hidden="true">↗</span>
           </a>
         </div>
-
-        <aside :if={@project.demo == :offline or @project[:private]} class="project-postit">
-          <p class="postit-heading">Heads up</p>
-          <p :if={@project.demo == :offline} class="project-note">
-            The live demo went offline when Heroku ended its free plans in 2022.
-          </p>
-          <p :if={@project[:private]} class="project-note">
-            The source code is private.
-          </p>
-        </aside>
       </header>
 
       <figure class="project-shot">

@@ -7,9 +7,10 @@ defmodule Tedx.PortfolioProjects do
   `priv/static/images/portfolio/<name>.png`.
 
   `demo` is the live demo's URL, `:offline` for demos that went down with
-  Heroku's free plans (the old URLs are in git history), or `nil` for
-  projects that never had one. `private: true` marks projects whose `git`
-  repo isn't public, so the site doesn't link to it.
+  Heroku's free plans (the old URLs are in git history; worth reviving),
+  or `nil` for projects that never had one. Only live demos get a button.
+  `private: true` marks projects whose `git` repo isn't public, so the site
+  doesn't link to it.
   """
 
   @projects [
@@ -18,7 +19,7 @@ defmodule Tedx.PortfolioProjects do
       title: "scouted",
       subtitle: "Not another baseball project!",
       desc:
-        "Scouted is an ongoing baseball project that was originally built with Ruby on Rails. Right now it's a basic scouting report app that I plan to keep building out into a complete baseball operations website, similar to what I work on professionally with the Rays and previously with the Nationals. I've been transitioning towards Elixir and it's related framework Phoenix, and have used this project as my main method of learning both. Learning new languages, technologies, and paradigms like functional programming, Ecto, and LiveView has been challenging and fun. I love how LiveView can provide nearly all of the real-time interactivity of a React or Vue Single Page Application, without having to build out a significant amount of JavaScript. I think Elixir and Phoenix can make a huge impact on web development, and I'm excited to work more with both. Take a look inside with the login 'guest@scouted.com', and password: 'password'.",
+        "Scouted is an ongoing baseball project that was originally built with Ruby on Rails. Right now it's a basic scouting report app that I plan to keep building out into a complete baseball operations website, similar to what I work on professionally with the Rays and previously with the Nationals. I've been transitioning towards Elixir and it's related framework Phoenix, and have used this project as my main method of learning both. Learning new languages, technologies, and paradigms like functional programming, Ecto, and LiveView has been challenging and fun. I love how LiveView can provide nearly all of the real-time interactivity of a React or Vue Single Page Application, without having to build out a significant amount of JavaScript. I think Elixir and Phoenix can make a huge impact on web development, and I'm excited to work more with both.",
       tech: ["Phoenix", "Elixir", "tailwindcss", "Alpine.js", "LiveView"],
       demo: :offline,
       private: true,
@@ -148,7 +149,7 @@ defmodule Tedx.PortfolioProjects do
       title: "tedmetrics",
       subtitle: "Like Google Analytics if it was made by Ted",
       desc:
-        "tedmetrics is a website analytics project that was also part of the Bloc curriculum. Users are able to insert a code snippet within an application that they would like to track and view the data within this application. It uses the Chartick and Groupdate gems to display those images in colorful graphs on the application show pages. A lot of my day-to-day at my current profession is analyzing website data, and I've always been interested in learning how those tools work. Users insert a custom JavaScript snippet into projects of their choice, which fires off a JSON object when an event is triggered. An external API call is made, and the event is recorded within tedmetrics. Feel free to look around the project by using the login: username: ted@tedmetrics.com password: password",
+        "tedmetrics is a website analytics project that was also part of the Bloc curriculum. Users are able to insert a code snippet within an application that they would like to track and view the data within this application. It uses the Chartick and Groupdate gems to display those images in colorful graphs on the application show pages. A lot of my day-to-day at my current profession is analyzing website data, and I've always been interested in learning how those tools work. Users insert a custom JavaScript snippet into projects of their choice, which fires off a JSON object when an event is triggered. An external API call is made, and the event is recorded within tedmetrics.",
       tech: ["Ruby on Rails", "JavaScript", "ChartJS"],
       demo: :offline,
       git: "https://github.com/teddylopez/tedmetrics"

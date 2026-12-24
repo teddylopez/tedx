@@ -30,15 +30,14 @@ defmodule TedxWeb.PortfolioControllerTest do
 
       assert html =~ ~s(href="https://covid-tracker-4acd6.web.app/")
       assert html =~ "Live demo"
-      refute html =~ "went offline"
     end
 
-    test "an offline demo gets a note instead of a button", %{conn: conn} do
+    test "an offline demo gets no button and no explanation", %{conn: conn} do
       html = conn |> get(~p"/portfolio/pitcher_trends") |> html_response(200)
 
       refute html =~ "Live demo"
       refute html =~ "herokuapp.com"
-      assert html =~ "The live demo went offline when Heroku ended its free plans in 2022."
+      refute html =~ "Heroku"
       assert html =~ "Source code"
     end
 
@@ -46,14 +45,13 @@ defmodule TedxWeb.PortfolioControllerTest do
       html = conn |> get(~p"/portfolio/scouted") |> html_response(200)
 
       refute html =~ "github.com/teddylopez/scouted"
-      assert html =~ "The source code is private."
+      refute html =~ "Source code"
     end
 
     test "a project that never had a demo gets neither button nor note", %{conn: conn} do
       html = conn |> get(~p"/portfolio/tedtracker") |> html_response(200)
 
       refute html =~ "Live demo"
-      refute html =~ "went offline"
       assert html =~ ~s(href="https://github.com/teddylopez/tedtracker")
     end
   end
@@ -90,6 +88,12 @@ defmodule TedxWeb.PortfolioControllerTest do
 
   test "GET /portfolio/:id returns 404 for an unknown project", %{conn: conn} do
     assert_error_sent 404, fn -> get(conn, ~p"/portfolio/not-a-project") end
+  end
+
+  test "no description tells visitors to log in to a demo" do
+    for %{name: name, desc: desc} <- PortfolioProjects.all() do
+      refute desc =~ ~r/password/i, "#{name} still mentions a demo login"
+    end
   end
 
   test "every project has its images" do
