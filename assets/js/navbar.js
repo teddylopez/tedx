@@ -1,72 +1,68 @@
-let methods = {}
+const NAV_HEIGHT = 80
 
-function clearActiveStyles() {
-  const navMenu = document.getElementById('nav-menu');
-  navMenu.querySelectorAll('li.active').forEach((li) => li.classList.remove('active'));
-}
+// Darkens the fixed nav once the page scrolls, and underlines the nav link
+// for the section currently in view. Links whose target section isn't on
+// the page are skipped.
+export function initNavbar() {
+  const nav = document.getElementById("nav")
+  if (!nav) return
 
-methods.styleNavBar = function() {
-  const url = window.location.pathname;
-  const navMenu = document.getElementById('nav-menu')
-  const nav = document.querySelector('nav');
-  const aboutMeDiv = document.getElementById('about-me');
-  const aboutMeLi = document.querySelector('li.about-me');
-  const skillsDiv = document.getElementById('skills');
-  const skillsLi = document.querySelector('li.skills');
-  const experienceDiv = document.getElementById('experience');
-  const experienceLi = document.querySelector('li.experience');
-  const contactDiv = document.getElementById('contact');
-  const contactLi = document.querySelector('li.contact');
+  const sections = [...nav.querySelectorAll('#nav-menu a[href^="#"]')]
+    .map((link) => ({
+      item: link.closest("li"),
+      target: document.getElementById(link.getAttribute("href").slice(1)),
+    }))
+    .filter(({ item, target }) => item && target)
 
-  if (url !== '/') {
-    navMenu.style.display = 'none';
+  let ticking = false
+
+  const update = () => {
+    ticking = false
+    nav.classList.toggle("scrolled-nav", window.scrollY >= 50)
+
+    let current = null
+    for (const section of sections) {
+      if (window.scrollY > section.target.offsetTop - NAV_HEIGHT) current = section
+    }
+    for (const { item } of sections) item.classList.toggle("active", item === current?.item)
   }
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY >= 50) {
-      nav.classList.add('scrolled-nav');
-    } else {
-      nav.classList.remove('scrolled-nav');
-    }
-
-    if (aboutMeDiv) {
-      if (window.scrollY > (aboutMeDiv.offsetTop - 80)) {
-        clearActiveStyles();
-        aboutMeLi.classList.add('active');
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(update)
       }
+    },
+    { passive: true }
+  )
 
-      if (window.scrollY > (skillsDiv.offsetTop - 80)) {
-        clearActiveStyles();
-        skillsLi.classList.add('active');
-      }
-
-      if (window.scrollY > (experienceDiv.offsetTop - 80)) {
-        clearActiveStyles();
-        experienceLi.classList.add('active');
-      }
-
-      if (window.scrollY > (contactDiv.offsetTop - 80)) {
-        clearActiveStyles();
-        contactLi.classList.add('active');
-      }
-
-      if (window.scrollY < (aboutMeDiv.offsetTop)) {
-        clearActiveStyles();
-      }
-    }
-  });
-};
-
-methods.hideNavMenu = function() {
-  document.getElementById('nav-menu').style.display = 'none';
+  update()
 }
 
-methods.showNavMenu = function() {
-  document.getElementById('nav-menu').style.display = 'flex';
-}
+// Opens and closes the full-screen mobile menu (#sidebar). Any element with
+// data-menu-toggle toggles it; links with data-menu-close and the Escape key
+// close it.
+export function initMobileMenu() {
+  const sidebar = document.getElementById("sidebar")
+  if (!sidebar) return
 
-methods.clearActiveStyles = function() {
-  clearActiveStyles();
-}
+  const toggles = document.querySelectorAll("[data-menu-toggle]")
 
-exports.methods = methods;
+  const setOpen = (open) => {
+    sidebar.classList.toggle("open", open)
+    sidebar.classList.toggle("closed", !open)
+    toggles.forEach((el) => el.setAttribute("aria-expanded", String(open)))
+  }
+
+  toggles.forEach((el) =>
+    el.addEventListener("click", () => setOpen(!sidebar.classList.contains("open")))
+  )
+  sidebar
+    .querySelectorAll("[data-menu-close]")
+    .forEach((el) => el.addEventListener("click", () => setOpen(false)))
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false)
+  })
+}

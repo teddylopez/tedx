@@ -1,8 +1,24 @@
 defmodule TedxWeb.PageControllerTest do
-  use TedxWeb.ConnCase
+  use TedxWeb.ConnCase, async: true
 
-  test "GET /", %{conn: conn} do
-    conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "tedlopez"
+  describe "GET /" do
+    test "renders the home page", %{conn: conn} do
+      html = conn |> get(~p"/") |> html_response(200)
+
+      assert html =~ ~r{<title[^>]*>tedlopez</title>}
+      assert html =~ ~s(id="about-me")
+    end
+
+    test "is a plain page with no LiveView", %{conn: conn} do
+      html = conn |> get(~p"/") |> html_response(200)
+
+      refute html =~ "data-phx-main"
+      refute html =~ "data-phx-session"
+      refute html =~ "alpinejs"
+    end
+  end
+
+  test "unknown routes return 404", %{conn: conn} do
+    assert conn |> get("/nope") |> html_response(404)
   end
 end

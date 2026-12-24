@@ -14,8 +14,7 @@ defmodule TedxWeb.Home.Hero do
         src={random_video()}
         type="video/mp4"
         class="absolute top-[80px] w-[90%] max-h-[800px] hidden md:block"
-      >
-      </video>
+      ></video>
       <div id="banner" class="absolute flex flex-col items-center z-10 max-w-[1200px] p-2 text-white">
         <p class="font-permanent-marker text-2xl md:text-[55px] leading-tight text-center max-w-[600px] text-shadow-black">
           Full Stack Developer
@@ -28,9 +27,5 @@ defmodule TedxWeb.Home.Hero do
     """
   end
 
-  def random_video do
-    videos = VideoLinks.all()
-    random = Enum.random(0..Enum.count(videos))
-    Enum.at(videos, random)
-  end
+  def random_video, do: Enum.random(VideoLinks.all())
 end

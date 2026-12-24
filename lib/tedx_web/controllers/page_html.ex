@@ -1,10 +1,12 @@
 defmodule TedxWeb.PageHTML do
   @moduledoc """
-  This module contains pages rendered by PageController.
+  Pages rendered by `TedxWeb.PageController`.
 
-  See the `page_html` directory for all templates available.
+  See the `page_html` directory for the templates.
   """
   use TedxWeb, :html
+
+  import TedxWeb.Home.{Hero, AboutMe, Skills, Carousel, Interests}
 
   embed_templates "page_html/*"
 end

@@ -9,12 +9,7 @@ defmodule Tedx.Application do
   def start(_type, _args) do
     children = [
       TedxWeb.Telemetry,
-      {DNSCluster, query: Application.get_env(:tedx, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Tedx.PubSub},
-      # Start the Finch HTTP client for sending emails
-      {Finch, name: Tedx.Finch},
-      # Start a worker by calling: Tedx.Worker.start_link(arg)
-      # {Tedx.Worker, arg},
       # Start to serve requests, typically the last entry
       TedxWeb.Endpoint
     ]

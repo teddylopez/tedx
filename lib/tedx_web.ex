@@ -1,7 +1,11 @@
 defmodule TedxWeb do
   @moduledoc """
   The entrypoint for defining your web interface, such
-  as controllers, components, channels, and so on.
+  as controllers and components.
+
+  Pages are rendered by plain controllers; there are no LiveViews and no
+  websocket. `phoenix_live_view` is still a dependency because it provides
+  `Phoenix.Component` and HEEx.
 
   This can be used in your application as:
 
@@ -17,7 +21,14 @@ defmodule TedxWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images favicon.ico robots.txt)
+  # Top-level entries in priv/static that Plug.Static may serve. Anything not
+  # listed here falls through to the router and 404s.
+  def static_paths do
+    ~w(assets fonts images robots.txt manifest.json browserconfig.xml
+       favicon.ico favicon.png favicon-16x16.png favicon-32x32.png
+       apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png
+       mstile-150x150.png safari-pinned-tab.svg)
+  end
 
   def router do
     quote do
@@ -26,45 +37,17 @@ defmodule TedxWeb do
       # Import common connection and controller functions to use in pipelines
       import Plug.Conn
       import Phoenix.Controller
-      import Phoenix.LiveView.Router
-    end
-  end
-
-  def channel do
-    quote do
-      use Phoenix.Channel
     end
   end
 
   def controller do
     quote do
-      use Phoenix.Controller,
-        formats: [:html, :json],
-        layouts: [html: TedxWeb.Layouts]
+      use Phoenix.Controller, formats: [:html, :json]
 
       import Plug.Conn
-      import TedxWeb.Gettext
+      use Gettext, backend: TedxWeb.Gettext
 
       unquote(verified_routes())
-    end
-  end
-
-  def live_view do
-    quote do
-      use Phoenix.LiveView,
-        layout: {TedxWeb.Layouts, :app}
-
-      import Phoenix.HTML
-
-      unquote(html_helpers())
-    end
-  end
-
-  def live_component do
-    quote do
-      use Phoenix.LiveComponent
-
-      unquote(html_helpers())
     end
   end
 
@@ -87,10 +70,9 @@ defmodule TedxWeb do
       import Phoenix.HTML
       # Core UI components and translation
       import TedxWeb.CoreComponents
-      import TedxWeb.Gettext
+      use Gettext, backend: TedxWeb.Gettext
 
-      # Shortcut for generating JS commands
-      alias Phoenix.LiveView.JS
+      alias TedxWeb.Layouts
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())

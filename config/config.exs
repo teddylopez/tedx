@@ -18,8 +18,7 @@ config :tedx, TedxWeb.Endpoint,
     formats: [html: TedxWeb.ErrorHTML, json: TedxWeb.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Tedx.PubSub,
-  live_view: [signing_salt: "wLIn7wbO"]
+  pubsub_server: Tedx.PubSub
 
 # Configures the mailer
 #
@@ -30,26 +29,29 @@ config :tedx, TedxWeb.Endpoint,
 # at the `config/runtime.exs`.
 config :tedx, Tedx.Mailer, adapter: Swoosh.Adapters.Local
 
+# Swoosh's HTTP API client is only needed by API-based adapters. Local, Test,
+# and SMTP adapters don't use it.
+config :swoosh, :api_client, false
+
 # Configure esbuild (the version is required)
 config :esbuild,
-  version: "0.17.11",
+  version: "0.28.2",
   tedx: [
     args:
-      ~w(js/app.js --bundle --target=es2017 --outdir=../priv/static/assets --external:/fonts/* --external:/images/*),
+      ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets --external:/fonts/* --external:/images/*),
     cd: Path.expand("../assets", __DIR__),
     env: %{"NODE_PATH" => Path.expand("../deps", __DIR__)}
   ]
 
 # Configure tailwind (the version is required)
 config :tailwind,
-  version: "3.4.3",
+  version: "4.3.5",
   tedx: [
     args: ~w(
-      --config=tailwind.config.js
-      --input=css/app.css
-      --output=../priv/static/assets/app.css
+      --input=assets/css/app.css
+      --output=priv/static/assets/app.css
     ),
-    cd: Path.expand("../assets", __DIR__)
+    cd: Path.expand("..", __DIR__)
   ]
 
 # Configures Elixir's Logger
