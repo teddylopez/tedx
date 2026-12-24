@@ -14,6 +14,8 @@ defmodule TedxWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/portfolio", PortfolioController, :index
+    get "/portfolio/:id", PortfolioController, :show
   end
 
   # Preview emails sent with the Local adapter at /dev/mailbox in development.

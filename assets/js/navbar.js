@@ -50,9 +50,12 @@ export function initMobileMenu() {
 
   const toggles = document.querySelectorAll("[data-menu-toggle]")
 
+  // The closed sidebar sits off-screen; `inert` also keeps its links out of
+  // the tab order and away from screen readers.
   const setOpen = (open) => {
     sidebar.classList.toggle("open", open)
     sidebar.classList.toggle("closed", !open)
+    sidebar.inert = !open
     toggles.forEach((el) => el.setAttribute("aria-expanded", String(open)))
   }
 

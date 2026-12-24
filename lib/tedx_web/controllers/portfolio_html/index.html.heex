@@ -1,0 +1,9 @@
+<Layouts.app flash={@flash}>
+  <div class="portfolio-container" id="portfolio-content">
+    <div class="portfolio-items">
+      <div :for={row <- Enum.chunk_every(@projects, 4)} class="portfolio-row">
+        <.project_preview :for={project <- row} project={project} />
+      </div>
+    </div>
+  </div>
+</Layouts.app>

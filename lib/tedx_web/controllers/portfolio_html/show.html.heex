@@ -1,0 +1,32 @@
+<Layouts.app flash={@flash}>
+  <div class="center-content" id="project-content" style="min-height: calc(100vh - 80px)">
+    <div class="project-details" style="margin-top: 5rem;">
+      <div class="link-and-image">
+        <div style="margin-bottom: 1rem; text-align: left;">
+          <small style="text-align: left;">
+            Unfortunately the service that I use to host my portfolio projects is no longer an option.
+            I am in the process of moving them to an alternative.
+          </small>
+        </div>
+        <img
+          src={~p"/images/portfolio/#{@project.name <> ".png"}"}
+          alt={"Screenshot of #{@project.title}"}
+        />
+      </div>
+      <div class="description">
+        <h1>{@project.name}</h1>
+        <h3>{@project.subtitle}</h3>
+        <a href={@project.git} target="_blank" rel="noopener">View the source code here</a>
+        <h3>Technology Used:</h3>
+        <ul>
+          <li :for={tech <- @project.tech}>{tech}</li>
+        </ul>
+        <div class="description-text">{@project.desc}</div>
+        <br />
+        <div class="button">
+          <.link href={~p"/portfolio"}>Back to Portfolio</.link>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layouts.app>

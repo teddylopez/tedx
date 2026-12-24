@@ -3,20 +3,24 @@ defmodule TedxWeb.Home.Skills do
 
   def skills(assigns) do
     ~H"""
-    <.content_container dark="false">
-      <.content_section id="skills">
-        <:left_slot>
-          <p class="caption">Skills</p>
-          <h1 class="header">TECHNICAL SKILLS</h1>
-          <p class="details mt-8">
-            Elixir, Phoenix, LiveView, Ecto, Ruby on Rails, JavaScript, Angular/React/Vue frameworks/libraries, Node.js, Alpine.js, Swift, Python, data visualization, object-oriented programming, functional programming, SQL, Postgresql and relational databases, responsive design
-          </p>
-        </:left_slot>
-        <:right_slot>
-          <img class="max-w-72" src="/images/mission_impossible.svg" alt="mission impossible" />
-        </:right_slot>
-      </.content_section>
-    </.content_container>
+    <div id="skills" class="section light">
+      <div class="container">
+        <div class="inner-content">
+          <div class="text-box">
+            <p class="caption">Skills</p>
+            <h1 class="header">TECHNICAL SKILLS</h1>
+            <p class="details">
+              Elixir, Phoenix, LiveView, Ecto, Ruby on Rails, JavaScript, Angular/React/Vue frameworks/libraries, Node.js, Alpine.js, Swift, Python, data visualization, object-oriented programming, functional programming, SQL, Postgresql and relational databases, responsive design
+            </p>
+          </div>
+          <div class="image-box">
+            <div class="image-wrapper">
+              <img src={~p"/images/mission_impossible.svg"} alt="mission impossible" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     """
   end
 end

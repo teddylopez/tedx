@@ -1,20 +1,22 @@
 defmodule TedxWeb.Home.Carousel do
   use TedxWeb, :html
 
+  # The first image is repeated at the end so the slide animation
+  # (@keyframes Slider) loops back to the start seamlessly.
+  @images ~w(carousel_one carousel_two carousel_three carousel_four carousel_one)
+
   def carousel(assigns) do
+    assigns = assign(assigns, :images, @images)
+
     ~H"""
     <div id="carousel">
       <div>
         <div class="overlay-link">
-          View My Work
+          <.link href={~p"/portfolio"} class="brand">View My Work</.link>
         </div>
         <div id="slider">
           <figure>
-            <img src="/images/carousel/carousel_four.png" />
-            <img src="/images/carousel/carousel_four.png" />
-            <img src="/images/carousel/carousel_four.png" />
-            <img src="/images/carousel/carousel_four.png" />
-            <img src="/images/carousel/carousel_four.png" />
+            <img :for={image <- @images} src={~p"/images/carousel/#{image <> ".png"}"} alt="" />
           </figure>
         </div>
       </div>

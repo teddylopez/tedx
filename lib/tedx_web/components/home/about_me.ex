@@ -3,24 +3,24 @@ defmodule TedxWeb.Home.AboutMe do
 
   def about_me(assigns) do
     ~H"""
-    <.content_container dark="true">
-      <.content_section id="about-me">
-        <:left_slot>
-          <div class="flex flex-col justify-center h-full">
+    <div id="about-me" class="section dark">
+      <div class="container">
+        <div class="inner-content">
+          <div class="text-box">
             <p class="caption">About me</p>
-            <h1 class="header text-left !text-white">TED LÓPEZ</h1>
+            <h1 class="header">TED LÓPEZ</h1>
             <p class="details">
               Software engineer and web developer supporting baseball research &amp; development, healthcare, defense, technology, and venture capital industries.
             </p>
           </div>
-        </:left_slot>
-        <:right_slot>
-          <div class="flex flex-col justify-center items-center">
-            <img class="max-w-96" src="/images/trophy.jpg" alt="picture of me" />
+          <div class="image-box">
+            <div class="image-wrapper">
+              <img src={~p"/images/trophy.jpg"} alt="picture of me" />
+            </div>
           </div>
-        </:right_slot>
-      </.content_section>
-    </.content_container>
+        </div>
+      </div>
+    </div>
     """
   end
 end

@@ -6,7 +6,10 @@ defmodule TedxWeb.PageControllerTest do
       html = conn |> get(~p"/") |> html_response(200)
 
       assert html =~ ~r{<title[^>]*>tedlopez</title>}
-      assert html =~ ~s(id="about-me")
+
+      for section <- ~w(hero-container about-me skills experience carousel interests) do
+        assert html =~ ~s(id="#{section}")
+      end
     end
 
     test "is a plain page with no LiveView", %{conn: conn} do

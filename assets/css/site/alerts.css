@@ -1,0 +1,43 @@
+/*
+ * Flash messages and form errors. Ported from the alert and form rules in
+ * legacy assets/css/phoenix.scss (its LiveView and modal rules were dropped).
+ */
+
+@layer components {
+  .alert {
+    cursor: pointer;
+    top: 80px;
+    left: 0;
+    position: fixed;
+    z-index: 20;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+  }
+
+  .alert-info {
+    color: #31708f;
+    background-color: #d9edf7;
+    border-color: #bce8f1;
+  }
+
+  .alert-danger {
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+  }
+
+  .invalid-feedback {
+    color: #a94442;
+    display: block;
+    margin: -1rem 0 2rem;
+  }
+
+  button[type="submit"]:disabled {
+    opacity: 0.65;
+    pointer-events: none;
+  }
+}
