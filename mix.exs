@@ -41,6 +41,8 @@ defmodule Tedx.MixProject do
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
       {:swoosh, "~> 1.5"},
+      # SMTP adapter for Swoosh: the contact form sends through Gmail.
+      {:gen_smtp, "~> 1.3"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
       {:gettext, "~> 1.0"},

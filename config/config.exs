@@ -29,6 +29,12 @@ config :tedx, TedxWeb.Endpoint,
 # at the `config/runtime.exs`.
 config :tedx, Tedx.Mailer, adapter: Swoosh.Adapters.Local
 
+# Contact form ("hate mail") recipient and sender. In production the sender
+# is the Gmail account the mail is sent through (see config/runtime.exs).
+config :tedx, Tedx.HateMail,
+  to: "tedmlopez@gmail.com",
+  from: "hate-mail@tedlopez.us"
+
 # Swoosh's HTTP API client is only needed by API-based adapters. Local, Test,
 # and SMTP adapters don't use it.
 config :swoosh, :api_client, false

@@ -16,6 +16,7 @@ defmodule TedxWeb.Router do
     get "/", PageController, :home
     get "/portfolio", PortfolioController, :index
     get "/portfolio/:id", PortfolioController, :show
+    post "/contact", ContactController, :create
   end
 
   # Preview emails sent with the Local adapter at /dev/mailbox in development.

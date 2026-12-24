@@ -3,9 +3,12 @@
 //
 // This script is loaded with `defer`, so the DOM is parsed before it runs.
 
-import { initNavbar, initMobileMenu } from "./navbar"
+import { initNavbar, initMobileMenu, initHashScroll } from "./navbar"
 import { initFlash } from "./flash"
+import { initContactForm } from "./contact"
 
 initNavbar()
 initMobileMenu()
+initHashScroll()
 initFlash()
+initContactForm()

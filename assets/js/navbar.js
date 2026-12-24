@@ -69,3 +69,16 @@ export function initMobileMenu() {
     if (event.key === "Escape") setOpen(false)
   })
 }
+
+// When a page loads with a #fragment (e.g. /#contact after sending the
+// contact form), the browser scrolls before images above the target have
+// loaded; they then push the target down. Re-scroll, without animation,
+// once everything has loaded.
+export function initHashScroll() {
+  if (!window.location.hash) return
+
+  window.addEventListener("load", () => {
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+    target?.scrollIntoView({ behavior: "instant", block: "start" })
+  })
+}

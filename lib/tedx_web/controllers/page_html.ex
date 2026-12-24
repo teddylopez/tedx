@@ -6,7 +6,7 @@ defmodule TedxWeb.PageHTML do
   """
   use TedxWeb, :html
 
-  import TedxWeb.Home.{Hero, AboutMe, Skills, Experience, Carousel, Interests}
+  import TedxWeb.Home.{Hero, AboutMe, Skills, Experience, Carousel, Interests, Contact}
 
   embed_templates "page_html/*"
 end
