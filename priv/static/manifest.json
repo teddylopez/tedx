@@ -1,5 +1,5 @@
 {
-    "name": "tedlopez",
+    "name": "Ted López",
     "short_name": "tedlopez",
     "icons": [
         {
@@ -13,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#010606",
+    "background_color": "#010606",
     "display": "standalone"
 }

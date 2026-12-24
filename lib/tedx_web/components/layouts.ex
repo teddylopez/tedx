@@ -43,6 +43,42 @@ defmodule TedxWeb.Layouts do
   end
 
   @doc """
+  Description, canonical URL, and link-preview (Open Graph / Twitter card)
+  tags for the page. See `TedxWeb.SEO`.
+  """
+  attr :title, :string, required: true
+  attr :description, :string, required: true
+  attr :image, :string, required: true, doc: "base name of a card in priv/static/images/og/"
+  attr :path, :string, required: true, doc: "the request path, for the canonical URL"
+
+  def seo_meta(assigns) do
+    assigns =
+      assign(assigns,
+        canonical: TedxWeb.Endpoint.url() <> assigns.path,
+        image_url: url(~p"/images/og/#{assigns.image <> ".jpg"}")
+      )
+
+    ~H"""
+    <meta name="description" content={@description} />
+    <link rel="canonical" href={@canonical} />
+    <meta property="og:site_name" content="Ted López" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={@title} />
+    <meta property="og:description" content={@description} />
+    <meta property="og:url" content={@canonical} />
+    <meta property="og:image" content={@image_url} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={@title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={@title} />
+    <meta name="twitter:description" content={@description} />
+    <meta name="twitter:image" content={@image_url} />
+    """
+  end
+
+  @doc """
   The Umami website ID, or nil when analytics is off (it is only set in
   production, from UMAMI_WEBSITE_ID; see config/runtime.exs).
   """

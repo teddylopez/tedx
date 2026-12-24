@@ -54,6 +54,23 @@ To stop counting your own visits, open any page with `?analytics=off` in
 each browser you use (`?analytics=on` undoes it). This sets Umami's
 `umami.disabled` flag in that browser's local storage.
 
+## Search and link previews
+
+Every page gets a description, canonical URL, and Open Graph / Twitter card
+tags (`TedxWeb.SEO`, rendered in the root layout). `/sitemap.xml` lists all
+pages and `priv/static/robots.txt` points to it.
+
+Share cards live in `priv/static/images/og/<id>.jpg` (1200x630): `home`,
+`portfolio`, and one per project. They're HTML pages served in development at
+`/dev/og/<id>` (see `TedxWeb.OgController`). After adding or changing a
+project, regenerate them with the dev server running:
+
+```sh
+npm install --no-save playwright   # once
+npx playwright install chromium    # once
+node scripts/og_images.mjs
+```
+
 ## Deployment (fly.io)
 
 The app runs on [fly.io](https://fly.io) as app `tedx` in region `iad`;

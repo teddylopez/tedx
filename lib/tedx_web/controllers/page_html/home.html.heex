@@ -1,3 +1,7 @@
+<%!-- <%= %> rather than {}: HEEx doesn't interpolate {} inside <script>. --%>
+<script type="application/ld+json">
+  <%= raw(TedxWeb.PageHTML.person_json_ld()) %>
+</script>
 <Layouts.app flash={@flash} home>
   <div class="index-container" id="home-content">
     <.hero />

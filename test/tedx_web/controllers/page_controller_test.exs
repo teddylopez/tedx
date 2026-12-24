@@ -5,7 +5,7 @@ defmodule TedxWeb.PageControllerTest do
     test "renders the home page", %{conn: conn} do
       html = conn |> get(~p"/") |> html_response(200)
 
-      assert html =~ ~r{<title[^>]*>tedlopez</title>}
+      assert html =~ ~r{<title[^>]*>Ted López · Full Stack Developer</title>}
 
       for section <- ~w(hero-container about-me skills experience carousel interests) do
         assert html =~ ~s(id="#{section}")

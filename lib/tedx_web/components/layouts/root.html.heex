@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <.live_title default="tedlopez">{assigns[:page_title]}</.live_title>
+    <.live_title default={TedxWeb.SEO.default_title()}>{assigns[:page_title]}</.live_title>
+    <.seo_meta
+      title={assigns[:page_title] || TedxWeb.SEO.default_title()}
+      description={assigns[:meta_description] || TedxWeb.SEO.default_description()}
+      image={assigns[:og_image] || "home"}
+      path={Phoenix.Controller.current_path(@conn, %{})}
+    />
     <link rel="icon" type="image/png" href={~p"/favicon.png"} />
     <link rel="apple-touch-icon" sizes="180x180" href={~p"/apple-touch-icon.png"} />
     <link rel="icon" type="image/png" sizes="32x32" href={~p"/favicon-32x32.png"} />
@@ -14,7 +20,7 @@
     <meta name="apple-mobile-web-app-title" content="tedlopez" />
     <meta name="application-name" content="tedlopez" />
     <meta name="msapplication-TileColor" content="#ff1744" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#010606" />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap"
       rel="stylesheet"

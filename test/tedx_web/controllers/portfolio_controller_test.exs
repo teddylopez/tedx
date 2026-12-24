@@ -20,7 +20,7 @@ defmodule TedxWeb.PortfolioControllerTest do
     assert html =~ "Good day at the plate"
     assert html =~ ~s(href="https://github.com/teddylopez/stat-lines")
     assert html =~ ~s(<li>React</li>)
-    assert html =~ ~r{<title[^>]*>tedlopez \| Stat Lines</title>}
+    assert html =~ ~r{<title[^>]*>Stat Lines · Ted López</title>}
     refute html =~ "Unfortunately the service"
   end
 
@@ -83,7 +83,7 @@ defmodule TedxWeb.PortfolioControllerTest do
 
     page = conn |> get(~p"/portfolio/pitcher_trends") |> html_response(200)
     assert page =~ ~s(<h1 class="project-title">Pitcher Trends</h1>)
-    assert page =~ ~r{<title[^>]*>tedlopez \| Pitcher Trends</title>}
+    assert page =~ ~r{<title[^>]*>Pitcher Trends · Ted López</title>}
   end
 
   test "GET /portfolio/:id returns 404 for an unknown project", %{conn: conn} do

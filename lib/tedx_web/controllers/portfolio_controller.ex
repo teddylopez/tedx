@@ -2,6 +2,7 @@ defmodule TedxWeb.PortfolioController do
   use TedxWeb, :controller
 
   alias Tedx.PortfolioProjects
+  alias TedxWeb.SEO
 
   defmodule NotFoundError do
     @moduledoc "Raised for an unknown project; rendered as a 404."
@@ -9,7 +10,16 @@ defmodule TedxWeb.PortfolioController do
   end
 
   def index(conn, _params) do
-    render(conn, :index, projects: PortfolioProjects.all(), page_title: "tedlopez | portfolio")
+    projects = PortfolioProjects.all()
+
+    render(conn, :index,
+      projects: projects,
+      page_title: SEO.title("My Work"),
+      meta_description:
+        "#{length(projects)} projects by Ted López: baseball analytics tools, data " <>
+          "visualizations, and web apps built with Elixir, Phoenix, Ruby on Rails, React, and Vue.",
+      og_image: "portfolio"
+    )
   end
 
   def show(conn, %{"id" => id}) do
@@ -27,7 +37,9 @@ defmodule TedxWeb.PortfolioController do
           next: next,
           number: number,
           total: total,
-          page_title: "tedlopez | #{project.title}"
+          page_title: SEO.title(project.title),
+          meta_description: SEO.truncate(project.desc),
+          og_image: project.name
         )
     end
   end

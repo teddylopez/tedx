@@ -19,12 +19,24 @@ defmodule TedxWeb.Router do
     post "/contact", ContactController, :create
   end
 
+  # No pipeline: plain XML, no session or CSRF.
+  scope "/", TedxWeb do
+    get "/sitemap.xml", SitemapController, :index
+  end
+
   # Preview emails sent with the Local adapter at /dev/mailbox in development.
   if Application.compile_env(:tedx, :dev_routes) do
     scope "/dev" do
       pipe_through :browser
 
       forward "/mailbox", Plug.Swoosh.MailboxPreview
+    end
+
+    # Link-preview cards, screenshotted into priv/static/images/og/ (see README).
+    scope "/dev", TedxWeb do
+      pipe_through :browser
+
+      get "/og/:id", OgController, :show
     end
   end
 end
