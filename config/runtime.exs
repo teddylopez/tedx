@@ -34,6 +34,11 @@ if config_env() == :prod do
       """
 
   host = System.get_env("PHX_HOST") || "example.com"
+
+  config :tedx, TedxWeb.Plugs.CanonicalHost,
+    host: host,
+    redirect_from: String.split(System.get_env("PHX_REDIRECT_HOSTS", ""), ",", trim: true)
+
   port = String.to_integer(System.get_env("PORT") || "4000")
 
   config :tedx, TedxWeb.Endpoint,

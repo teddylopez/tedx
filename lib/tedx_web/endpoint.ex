@@ -11,6 +11,9 @@ defmodule TedxWeb.Endpoint do
     same_site: "Lax"
   ]
 
+  # Redirect alternate hostnames (e.g. bare tedlopez.us) to the canonical one.
+  plug TedxWeb.Plugs.CanonicalHost
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # gzip is enabled outside dev so the .gz files produced by
