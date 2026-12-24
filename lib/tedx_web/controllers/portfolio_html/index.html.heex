@@ -1,9 +1,16 @@
 <Layouts.app flash={@flash}>
   <div class="portfolio-container" id="portfolio-content">
-    <div class="portfolio-items">
-      <div :for={row <- Enum.chunk_every(@projects, 4)} class="portfolio-row">
-        <.project_preview :for={project <- row} project={project} />
-      </div>
-    </div>
+    <header class="work-header">
+      <p class="work-count">{length(@projects)} projects</p>
+      <h1 class="work-heading">My Work</h1>
+    </header>
+
+    <ul class="work-grid">
+      <.project_preview
+        :for={{project, index} <- Enum.with_index(@projects)}
+        project={project}
+        eager={index < 4}
+      />
+    </ul>
   </div>
 </Layouts.app>

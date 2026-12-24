@@ -9,6 +9,9 @@ defmodule TedxWeb.PortfolioControllerTest do
     for project <- PortfolioProjects.all() do
       assert html =~ ~s(href="/portfolio/#{project.name}")
     end
+
+    assert html =~ ~s(<h1 class="work-heading">My Work</h1>)
+    assert html =~ "#{length(PortfolioProjects.all())} projects"
   end
 
   test "GET /portfolio/:id shows a project", %{conn: conn} do
@@ -77,8 +80,8 @@ defmodule TedxWeb.PortfolioControllerTest do
 
   test "projects are shown by title; the slug is only used in URLs", %{conn: conn} do
     grid = conn |> get(~p"/portfolio") |> html_response(200)
-    assert grid =~ "<h3>Pitcher Trends</h3>"
-    refute grid =~ "<h3>pitcher_trends</h3>"
+    assert grid =~ ~s(<h2 class="work-title">Pitcher Trends</h2>)
+    refute grid =~ ">pitcher_trends<"
 
     page = conn |> get(~p"/portfolio/pitcher_trends") |> html_response(200)
     assert page =~ ~s(<h1 class="project-title">Pitcher Trends</h1>)
