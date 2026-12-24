@@ -8,14 +8,15 @@ defmodule Tedx.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      # Start the Telemetry supervisor
       TedxWeb.Telemetry,
-      # Start the PubSub system
+      {DNSCluster, query: Application.get_env(:tedx, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Tedx.PubSub},
-      # Start the Endpoint (http/https)
-      TedxWeb.Endpoint
+      # Start the Finch HTTP client for sending emails
+      {Finch, name: Tedx.Finch},
       # Start a worker by calling: Tedx.Worker.start_link(arg)
-      # {Tedx.Worker, arg}
+      # {Tedx.Worker, arg},
+      # Start to serve requests, typically the last entry
+      TedxWeb.Endpoint
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
