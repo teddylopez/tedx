@@ -19,7 +19,7 @@ defmodule TedxWeb.PortfolioHTML do
         data-umami-event-project={@project.name}
       >
         <img src={~p"/images/thumbnails/#{@project.name <> "_thumb.png"}"} alt="" />
-        <h3>{@project.name}</h3>
+        <h3>{@project.title}</h3>
         <h4>{@project.subtitle}</h4>
       </.link>
     </div>

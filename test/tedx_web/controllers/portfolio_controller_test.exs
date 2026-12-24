@@ -19,6 +19,16 @@ defmodule TedxWeb.PortfolioControllerTest do
     assert html =~ ~r{<title[^>]*>tedlopez \| scouted</title>}
   end
 
+  test "projects are shown by title; the slug is only used in URLs", %{conn: conn} do
+    grid = conn |> get(~p"/portfolio") |> html_response(200)
+    assert grid =~ "<h3>Pitcher Trends</h3>"
+    refute grid =~ "<h3>pitcher_trends</h3>"
+
+    page = conn |> get(~p"/portfolio/pitcher_trends") |> html_response(200)
+    assert page =~ "<h1>Pitcher Trends</h1>"
+    assert page =~ ~r{<title[^>]*>tedlopez \| Pitcher Trends</title>}
+  end
+
   test "GET /portfolio/:id returns 404 for an unknown project", %{conn: conn} do
     assert_error_sent 404, fn -> get(conn, ~p"/portfolio/not-a-project") end
   end
