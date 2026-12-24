@@ -16,6 +16,8 @@ kill_signal = "SIGTERM"
   # Hosts that redirect (301) to PHX_HOST, comma-separated.
   PHX_REDIRECT_HOSTS = "tedlopez.us"
   PORT = "8080"
+  # Umami Cloud analytics website ID (public; it appears in every page).
+  UMAMI_WEBSITE_ID = "aa539843-2194-40fa-8b9b-4929fd06af09"
 
 [http_service]
   internal_port = 8080
