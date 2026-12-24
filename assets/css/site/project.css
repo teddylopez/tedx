@@ -16,16 +16,17 @@
     justify-content: center;
     padding: 20px;
 
+    /* "Back to Portfolio" only shows where the nav's Portfolio button is
+       hidden (768px and below, see nav.css), so there's always exactly one. */
     div.button {
-      display: flex;
+      display: none;
       margin: 2rem 0;
-      opacity: 0;
 
       a {
         color: black;
       }
-      @media screen and (max-width: 1000px) {
-        opacity: 1;
+      @media screen and (max-width: 768px) {
+        display: flex;
         justify-content: center;
         align-items: center;
       }
