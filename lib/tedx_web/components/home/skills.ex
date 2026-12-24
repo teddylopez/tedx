@@ -15,7 +15,8 @@ defmodule TedxWeb.Home.Skills do
           </div>
           <div class="image-box">
             <div class="image-wrapper">
-              <img src={~p"/images/mission_impossible.svg"} alt="mission impossible" />
+              <%!-- Decorative: empty alt so screen readers skip it. --%>
+              <img src={~p"/images/mission_impossible.svg"} alt="" />
             </div>
           </div>
         </div>

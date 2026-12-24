@@ -21,6 +21,14 @@ defmodule TedxWeb.PageControllerTest do
     end
   end
 
+  test "images have meaningful alt text, and decorative ones are skipped", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200)
+
+    assert html =~ ~s(alt="Ted López with the Washington Nationals' 2019 World Series trophy")
+    assert html =~ ~r{src="/images/mission_impossible[^"]*\.svg"[^>]*alt=""}
+    assert html =~ ~r{src="/images/surfer[^"]*\.svg"[^>]*alt=""}
+  end
+
   test "the footer shows the current year", %{conn: conn} do
     html = conn |> get(~p"/") |> html_response(200)
 

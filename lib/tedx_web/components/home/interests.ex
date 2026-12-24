@@ -16,7 +16,8 @@ defmodule TedxWeb.Home.Interests do
           </div>
           <div class="image-box">
             <div class="image-wrapper">
-              <img src={~p"/images/surfer.svg"} alt="surfer" />
+              <%!-- Decorative: empty alt so screen readers skip it. --%>
+              <img src={~p"/images/surfer.svg"} alt="" />
             </div>
           </div>
         </div>
