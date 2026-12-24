@@ -12,11 +12,67 @@ defmodule TedxWeb.PortfolioControllerTest do
   end
 
   test "GET /portfolio/:id shows a project", %{conn: conn} do
-    html = conn |> get(~p"/portfolio/scouted") |> html_response(200)
+    html = conn |> get(~p"/portfolio/stat_lines") |> html_response(200)
 
-    assert html =~ "Not another baseball project!"
-    assert html =~ "https://github.com/teddylopez/scouted"
-    assert html =~ ~r{<title[^>]*>tedlopez \| scouted</title>}
+    assert html =~ "Good day at the plate"
+    assert html =~ ~s(href="https://github.com/teddylopez/stat-lines")
+    assert html =~ ~s(<li>React</li>)
+    assert html =~ ~r{<title[^>]*>tedlopez \| Stat Lines</title>}
+    refute html =~ "Unfortunately the service"
+  end
+
+  describe "demo and source links" do
+    test "a live demo gets a Live demo button and no offline note", %{conn: conn} do
+      html = conn |> get(~p"/portfolio/covid") |> html_response(200)
+
+      assert html =~ ~s(href="https://covid-tracker-4acd6.web.app/")
+      assert html =~ "Live demo"
+      refute html =~ "went offline"
+    end
+
+    test "an offline demo gets a note instead of a button", %{conn: conn} do
+      html = conn |> get(~p"/portfolio/pitcher_trends") |> html_response(200)
+
+      refute html =~ "Live demo"
+      refute html =~ "herokuapp.com"
+      assert html =~ "The live demo went offline when Heroku ended its free plans in 2022."
+      assert html =~ "Source code"
+    end
+
+    test "a private repo isn't linked", %{conn: conn} do
+      html = conn |> get(~p"/portfolio/scouted") |> html_response(200)
+
+      refute html =~ "github.com/teddylopez/scouted"
+      assert html =~ "The source code is private."
+    end
+
+    test "a project that never had a demo gets neither button nor note", %{conn: conn} do
+      html = conn |> get(~p"/portfolio/tedtracker") |> html_response(200)
+
+      refute html =~ "Live demo"
+      refute html =~ "went offline"
+      assert html =~ ~s(href="https://github.com/teddylopez/tedtracker")
+    end
+  end
+
+  test "shows the project's number in the list", %{conn: conn} do
+    total = length(PortfolioProjects.all())
+
+    assert conn |> get(~p"/portfolio/scouted") |> html_response(200) =~
+             ~r{Project 01\s*/\s*#{total}}
+
+    assert conn |> get(~p"/portfolio/stat_lines") |> html_response(200) =~
+             ~r{Project 02\s*/\s*#{total}}
+  end
+
+  test "previous and next links wrap around the project list", %{conn: conn} do
+    [first, second | _] = PortfolioProjects.all()
+    last = List.last(PortfolioProjects.all())
+
+    html = conn |> get(~p"/portfolio/#{first.name}") |> html_response(200)
+
+    assert html =~ ~s(href="/portfolio/#{last.name}" class="pager-link pager-prev")
+    assert html =~ ~s(href="/portfolio/#{second.name}" class="pager-link pager-next")
   end
 
   test "projects are shown by title; the slug is only used in URLs", %{conn: conn} do
@@ -25,7 +81,7 @@ defmodule TedxWeb.PortfolioControllerTest do
     refute grid =~ "<h3>pitcher_trends</h3>"
 
     page = conn |> get(~p"/portfolio/pitcher_trends") |> html_response(200)
-    assert page =~ "<h1>Pitcher Trends</h1>"
+    assert page =~ ~s(<h1 class="project-title">Pitcher Trends</h1>)
     assert page =~ ~r{<title[^>]*>tedlopez \| Pitcher Trends</title>}
   end
 

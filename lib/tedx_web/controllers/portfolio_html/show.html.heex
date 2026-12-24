@@ -1,40 +1,103 @@
 <Layouts.app flash={@flash}>
-  <div class="center-content" id="project-content" style="min-height: calc(100vh - 80px)">
-    <div class="project-details" style="margin-top: 5rem;">
-      <div class="link-and-image">
-        <div style="margin-bottom: 1rem; text-align: left;">
-          <small style="text-align: left;">
-            Unfortunately the service that I use to host my portfolio projects is no longer an option.
-            I am in the process of moving them to an alternative.
-          </small>
+  <div class="project-page" id="project-content">
+    <article class="project-card">
+      <header class="project-header">
+        <p class="project-number">
+          Project {String.pad_leading("#{@number}", 2, "0")} / {@total}
+        </p>
+        <h1 class="project-title">{@project.title}</h1>
+        <p class="project-subtitle"><span>{@project.subtitle}</span></p>
+
+        <div class="project-actions">
+          <a
+            :if={is_binary(@project.demo)}
+            href={@project.demo}
+            target="_blank"
+            rel="noopener"
+            class="pill pill-primary"
+            data-umami-event="live-demo"
+            data-umami-event-project={@project.name}
+          >
+            Live demo <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            :if={!@project[:private]}
+            href={@project.git}
+            target="_blank"
+            rel="noopener"
+            class="pill pill-dark"
+            data-umami-event="source-code"
+            data-umami-event-project={@project.name}
+          >
+            Source code <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <img
-          src={~p"/images/portfolio/#{@project.name <> ".png"}"}
-          alt={"Screenshot of #{@project.title}"}
-        />
-      </div>
-      <div class="description">
-        <h1>{@project.title}</h1>
-        <h3>{@project.subtitle}</h3>
-        <a
-          href={@project.git}
-          target="_blank"
-          rel="noopener"
-          data-umami-event="source-code"
-          data-umami-event-project={@project.name}
-        >
-          View the source code here
-        </a>
-        <h3>Technology Used:</h3>
-        <ul>
+
+        <aside :if={@project.demo == :offline or @project[:private]} class="project-postit">
+          <p class="postit-heading">Heads up</p>
+          <p :if={@project.demo == :offline} class="project-note">
+            The live demo went offline when Heroku ended its free plans in 2022.
+          </p>
+          <p :if={@project[:private]} class="project-note">
+            The source code is private.
+          </p>
+        </aside>
+      </header>
+
+      <figure class="project-shot">
+        <div class="shot-frame">
+          <a
+            href={~p"/images/portfolio/#{@project.name <> ".png"}"}
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src={~p"/images/portfolio/#{@project.name <> ".png"}"}
+              alt={"Screenshot of #{@project.title}"}
+            />
+          </a>
+        </div>
+      </figure>
+
+      <div class="project-info">
+        <h2 class="project-label">About</h2>
+        <p class="project-desc">{@project.desc}</p>
+
+        <h2 class="project-label">Built with</h2>
+        <ul class="tech-tags">
           <li :for={tech <- @project.tech}>{tech}</li>
         </ul>
-        <div class="description-text">{@project.desc}</div>
-        <br />
-        <div class="button">
-          <.link href={~p"/portfolio"}>Back to Portfolio</.link>
-        </div>
       </div>
+    </article>
+
+    <%!-- A div, not <nav>: the legacy nav.css styles every <nav> as the fixed top bar. --%>
+    <div class="project-pager" role="navigation" aria-label="More projects">
+      <.link href={~p"/portfolio/#{@previous.name}"} class="pager-link pager-prev">
+        <img
+          src={~p"/images/thumbnails/#{@previous.name <> "_thumb.png"}"}
+          alt=""
+          loading="lazy"
+          class="pager-thumb"
+        />
+        <span class="pager-text">
+          <span class="pager-label"><span aria-hidden="true">←</span> Previous</span>
+          <span class="pager-title">{@previous.title}</span>
+        </span>
+      </.link>
+      <%!-- Only on small screens, where the nav's Portfolio button is hidden. --%>
+      <.link href={~p"/portfolio"} class="pager-link pager-all">All projects</.link>
+      <.link href={~p"/portfolio/#{@next.name}"} class="pager-link pager-next">
+        <span class="pager-text">
+          <span class="pager-label">Next <span aria-hidden="true">→</span></span>
+          <span class="pager-title">{@next.title}</span>
+        </span>
+        <img
+          src={~p"/images/thumbnails/#{@next.name <> "_thumb.png"}"}
+          alt=""
+          loading="lazy"
+          class="pager-thumb"
+        />
+      </.link>
     </div>
   </div>
 </Layouts.app>

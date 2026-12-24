@@ -14,8 +14,21 @@ defmodule TedxWeb.PortfolioController do
 
   def show(conn, %{"id" => id}) do
     case PortfolioProjects.get(id) do
-      nil -> raise NotFoundError
-      project -> render(conn, :show, project: project, page_title: "tedlopez | #{project.title}")
+      nil ->
+        raise NotFoundError
+
+      project ->
+        {previous, next} = PortfolioProjects.neighbors(project)
+        {number, total} = PortfolioProjects.position(project)
+
+        render(conn, :show,
+          project: project,
+          previous: previous,
+          next: next,
+          number: number,
+          total: total,
+          page_title: "tedlopez | #{project.title}"
+        )
     end
   end
 end

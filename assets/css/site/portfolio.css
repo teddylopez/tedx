@@ -1,7 +1,6 @@
 /* Portfolio grid. Ported from legacy portfolio.scss. */
 
 @layer components {
-  div.center-content,
   div.portfolio-container {
     padding-top: 80px;
     z-index: 1;

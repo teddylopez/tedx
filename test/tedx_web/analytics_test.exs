@@ -28,8 +28,9 @@ defmodule TedxWeb.AnalyticsTest do
     assert home =~ ~s(data-umami-event="contact-submit")
     assert home =~ ~s(data-umami-event="nav-portfolio")
 
-    project = conn |> get(~p"/portfolio/scouted") |> html_response(200)
+    project = conn |> get(~p"/portfolio/covid") |> html_response(200)
+    assert project =~ ~s(data-umami-event="live-demo")
     assert project =~ ~s(data-umami-event="source-code")
-    assert project =~ ~s(data-umami-event-project="scouted")
+    assert project =~ ~s(data-umami-event-project="covid")
   end
 end

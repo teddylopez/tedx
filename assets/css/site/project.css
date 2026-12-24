@@ -1,79 +1,419 @@
-/* Project detail page. Ported from legacy project.scss. */
+/*
+ * Project detail page (/portfolio/:id): a zine / sticker-board look that
+ * borrows the site's existing motifs: Permanent Marker, red with hard black
+ * shadows (like "View My Work"), and slightly tilted elements.
+ */
 
 @layer components {
-  div.center-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    @media screen and (max-width: 1000px) {
-      height: 100%;
+  div.project-page {
+    --ink: rgb(1, 6, 6);
+    --red: rgb(255, 23, 68);
+    --paper: #fffdf6;
+    --postit: #fff59d;
+
+    min-height: 100vh;
+    padding: 120px 20px 56px; /* clears the fixed 80px nav */
+    overflow-x: clip; /* tape and hard shadows may poke past narrow screens */
+    color: var(--ink);
+    background: linear-gradient(250deg, rgb(242, 201, 76), rgb(242, 153, 74)) 0 0 / 600% 600%;
+    animation: 30s ease 0s infinite normal none running Fire;
+
+    @media screen and (max-width: 768px) {
+      padding: 100px 16px 40px;
     }
   }
 
-  div.project-details {
+  article.project-card,
+  div.project-pager {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ---- Header ------------------------------------------------------ */
+
+  header.project-header {
+    margin-bottom: 44px;
+  }
+
+  p.project-number {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    transform: rotate(-2deg);
+  }
+
+  /* Same treatment as the home page's "View My Work". */
+  h1.project-title {
+    font-family: "Permanent Marker", cursive;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--red);
+    text-shadow:
+      rgb(0 0 0) 3px 3px 0,
+      rgb(0 0 0) -1px -1px 0,
+      rgb(0 0 0) 1px -1px 0,
+      rgb(0 0 0) -1px 1px 0,
+      rgb(0 0 0) 5px 5px 0;
+    transform: rotate(-3deg);
+    transform-origin: left center;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+
+    @media screen and (max-width: 768px) {
+      font-size: 42px;
+    }
+  }
+
+  /* Highlighter stroke behind the subtitle. */
+  p.project-subtitle {
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    span {
+      background: linear-gradient(transparent 55%, rgba(255, 255, 255, 0.6) 55%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+  }
+
+  div.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  div.project-actions:empty {
+    display: none;
+  }
+
+  /* Buttons with a hard shadow that "press in" on click. */
+  a.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+    &:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    &:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+  }
+
+  a.pill-primary {
+    background: var(--red);
+    color: var(--ink);
+  }
+
+  a.pill-dark {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.7);
+
+    &:hover {
+      box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    &:active {
+      box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  /* Offline / private notes as a sticky note. */
+  aside.project-postit {
+    display: inline-block;
+    max-width: 420px;
+    margin-top: 28px;
+    padding: 14px 18px;
+    background: var(--postit);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(1.5deg);
+  }
+
+  p.postit-heading {
+    margin-bottom: 4px;
+    font-family: "Permanent Marker", cursive;
+    font-size: 18px;
+  }
+
+  p.project-note {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ---- Screenshot, taped to the page --------------------------------- */
+
+  figure.project-shot {
+    position: relative;
+    margin: 0 0 52px;
+    transform: rotate(-1deg);
+    transition: transform 0.25s ease;
+
+    &:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    /* Two strips of tape at the top corners. */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: -14px;
+      width: 110px;
+      height: 30px;
+      background: rgba(255, 248, 220, 0.75);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    &::before {
+      left: -18px;
+      transform: rotate(-32deg);
+    }
+
+    &::after {
+      right: -18px;
+      transform: rotate(32deg);
+    }
+
+    @media screen and (max-width: 768px) {
+      margin-bottom: 40px;
+
+      &::before,
+      &::after {
+        width: 72px;
+        height: 22px;
+        top: -10px;
+      }
+    }
+  }
+
+  /* Browser-window frame with a hard shadow. */
+  div.shot-frame {
+    overflow: hidden;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 10px 10px 0 var(--ink);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 26px;
+      border-bottom: 3px solid var(--ink);
+      background:
+        radial-gradient(circle at 16px 12px, #ff5f57 5px, transparent 6px),
+        radial-gradient(circle at 34px 12px, #febc2e 5px, transparent 6px),
+        radial-gradient(circle at 52px 12px, #28c840 5px, transparent 6px),
+        var(--paper);
+    }
+
+    a {
+      display: block;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10; /* every screenshot is 16:10; reserves space while loading */
+      object-fit: cover;
+    }
+
+    @media screen and (max-width: 768px) {
+      border-width: 2px;
+      box-shadow: 6px 6px 0 var(--ink);
+
+      &::before {
+        height: 20px;
+        border-bottom-width: 2px;
+        background:
+          radial-gradient(circle at 12px 9px, #ff5f57 4px, transparent 5px),
+          radial-gradient(circle at 26px 9px, #febc2e 4px, transparent 5px),
+          radial-gradient(circle at 40px 9px, #28c840 4px, transparent 5px),
+          var(--paper);
+      }
+    }
+  }
+
+  /* ---- Details ------------------------------------------------------ */
+
+  div.project-info {
+    max-width: 70ch;
+  }
+
+  h2.project-label {
     display: flex;
     align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: 28px;
+      height: 4px;
+      background: var(--red);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+  }
+
+  p.project-desc {
+    margin-bottom: 32px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* Tech as stickers: bordered, a little askew, alternating colors. */
+  ul.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 10px;
+    list-style: none;
+
+    li {
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+
+    li:nth-child(even) {
+      background: var(--postit);
+      transform: rotate(1.5deg);
+    }
+
+    li:nth-child(3n) {
+      transform: rotate(-0.5deg);
+    }
+  }
+
+  /* ---- Previous / next ----------------------------------------------- */
+
+  div.project-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 56px;
+
+    @media screen and (max-width: 768px) {
+      flex-wrap: wrap;
+      margin-top: 44px;
+    }
+  }
+
+  a.pager-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 48%;
+    padding: 10px 16px 10px 10px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+    &:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+  }
+
+  a.pager-next {
+    margin-left: auto;
+    justify-content: flex-end;
+    padding: 10px 10px 10px 16px;
+    text-align: right;
+
+    span.pager-text {
+      align-items: flex-end;
+    }
+  }
+
+  img.pager-thumb {
+    flex: none;
+    width: 88px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+  }
+
+  span.pager-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  span.pager-label {
+    font-size: 13px;
+  }
+
+  span.pager-title {
+    font-weight: 700;
+  }
+
+  /* "All projects" only where the nav's Portfolio button is hidden
+     (768px and below, see nav.css), so there's always exactly one. */
+  a.pager-all {
+    display: none;
     justify-content: center;
-    padding: 20px;
+    font-weight: 700;
 
-    /* "Back to Portfolio" only shows where the nav's Portfolio button is
-       hidden (768px and below, see nav.css), so there's always exactly one. */
-    div.button {
-      display: none;
-      margin: 2rem 0;
-
-      a {
-        color: black;
-      }
-      @media screen and (max-width: 768px) {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-    }
-    @media screen and (max-width: 1000px) {
-      display: inline;
-      flex-direction: column;
-    }
-
-    div.link-and-image {
-      flex: 1;
-
-      img {
-        transition: all 0.75s ease-in-out 0s;
-        width: 100%;
-      }
-    }
-
-    div.description {
-      flex: 1;
+    @media screen and (max-width: 768px) {
       display: flex;
-      flex-direction: column;
-      text-align: left;
-      padding-left: 20px;
-      @media screen and (max-width: 1000px) {
-        padding: 3%;
-      }
+      order: 3;
+      flex-basis: 100%;
+      max-width: none;
+      padding: 12px;
+    }
+  }
 
-      h1 {
-        font-family: "Permanent Marker", cursive;
-        margin-bottom: 10px;
-      }
+  @media screen and (max-width: 768px) {
+    a.pager-prev,
+    a.pager-next {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      padding: 10px 12px;
+    }
 
-      h3 {
-        margin: 10px 0;
-      }
-
-      a {
-        text-decoration: none;
-        margin-bottom: 10px;
-      }
-
-      ul {
-        margin: 0;
-        list-style-type: none;
-        margin-bottom: 1rem;
-      }
+    img.pager-thumb {
+      display: none;
     }
   }
 }
