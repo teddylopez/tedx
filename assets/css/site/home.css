@@ -93,6 +93,8 @@
 
             img {
               width: 70%;
+              /* Keep proportions when the img has width/height attributes. */
+              height: auto;
               @media screen and (max-width: 900px) {
                 width: 100%;
               }
