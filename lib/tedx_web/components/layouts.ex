@@ -42,6 +42,12 @@ defmodule TedxWeb.Layouts do
     """
   end
 
+  @doc """
+  The Umami website ID, or nil when analytics is off (it is only set in
+  production, from UMAMI_WEBSITE_ID; see config/runtime.exs).
+  """
+  def umami_website_id, do: Application.get_env(:tedx, :umami_website_id)
+
   attr :home, :boolean, default: false
 
   defp nav(assigns) do
@@ -81,7 +87,7 @@ defmodule TedxWeb.Layouts do
         </ul>
 
         <div class="nav-button button">
-          <.link href={~p"/portfolio"}>Portfolio</.link>
+          <.link href={~p"/portfolio"} data-umami-event="nav-portfolio">Portfolio</.link>
         </div>
       </div>
     </nav>
@@ -134,10 +140,28 @@ defmodule TedxWeb.Layouts do
         <div>
           <ul>
             <li><.link href={~p"/"} data-menu-close>tedlopez</.link></li>
-            <li><.link href={~p"/portfolio"} data-menu-close>Portfolio</.link></li>
-            <li><a href="https://github.com/teddylopez" target="_blank" rel="noopener">Github</a></li>
             <li>
-              <a href="https://www.linkedin.com/in/tedmlopez/" target="_blank" rel="noopener">
+              <.link href={~p"/portfolio"} data-menu-close data-umami-event="nav-portfolio">
+                Portfolio
+              </.link>
+            </li>
+            <li>
+              <a
+                href="https://github.com/teddylopez"
+                target="_blank"
+                rel="noopener"
+                data-umami-event="github"
+              >
+                Github
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/tedmlopez/"
+                target="_blank"
+                rel="noopener"
+                data-umami-event="linkedin"
+              >
                 LinkedIn
               </a>
             </li>
@@ -165,6 +189,7 @@ defmodule TedxWeb.Layouts do
                 target="_blank"
                 rel="noopener"
                 aria-label="LinkedIn"
+                data-umami-event="linkedin"
               >
                 <svg
                   stroke="currentColor"
@@ -185,6 +210,7 @@ defmodule TedxWeb.Layouts do
                 target="_blank"
                 rel="noopener"
                 aria-label="GitHub"
+                data-umami-event="github"
               >
                 <svg
                   stroke="currentColor"

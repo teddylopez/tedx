@@ -13,7 +13,11 @@ defmodule TedxWeb.PortfolioHTML do
   def project_preview(assigns) do
     ~H"""
     <div class="project-container">
-      <.link href={~p"/portfolio/#{@project.name}"}>
+      <.link
+        href={~p"/portfolio/#{@project.name}"}
+        data-umami-event="open-project"
+        data-umami-event-project={@project.name}
+      >
         <img src={~p"/images/thumbnails/#{@project.name <> "_thumb.png"}"} alt="" />
         <h3>{@project.name}</h3>
         <h4>{@project.subtitle}</h4>

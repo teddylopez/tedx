@@ -115,6 +115,9 @@ if config_env() == :prod do
       ]
     ]
 
+  # Umami analytics; the script tag is left out when this is unset.
+  config :tedx, :umami_website_id, System.get_env("UMAMI_WEBSITE_ID")
+
   # Gmail only sends as the signed-in account.
   config :tedx, Tedx.HateMail, from: email_username
 end

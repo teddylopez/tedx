@@ -58,7 +58,9 @@ defmodule TedxWeb.Home.Contact do
           </div>
 
           <div class="button-container">
-            <button type="submit" class="submit">Send Complaint</button>
+            <button type="submit" class="submit" data-umami-event="contact-submit">
+              Send Complaint
+            </button>
           </div>
         </.form>
       </div>

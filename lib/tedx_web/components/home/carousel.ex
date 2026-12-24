@@ -12,7 +12,9 @@ defmodule TedxWeb.Home.Carousel do
     <div id="carousel">
       <div>
         <div class="overlay-link">
-          <.link href={~p"/portfolio"} class="brand">View My Work</.link>
+          <.link href={~p"/portfolio"} class="brand" data-umami-event="view-my-work">
+            View My Work
+          </.link>
         </div>
         <div id="slider">
           <figure>

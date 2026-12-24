@@ -16,7 +16,15 @@
       <div class="description">
         <h1>{@project.name}</h1>
         <h3>{@project.subtitle}</h3>
-        <a href={@project.git} target="_blank" rel="noopener">View the source code here</a>
+        <a
+          href={@project.git}
+          target="_blank"
+          rel="noopener"
+          data-umami-event="source-code"
+          data-umami-event-project={@project.name}
+        >
+          View the source code here
+        </a>
         <h3>Technology Used:</h3>
         <ul>
           <li :for={tech <- @project.tech}>{tech}</li>

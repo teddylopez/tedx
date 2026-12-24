@@ -26,6 +26,14 @@
     <link rel="stylesheet" href={~p"/assets/app.css"} />
     <script defer type="text/javascript" src={~p"/assets/app.js"}>
     </script>
+    <%!-- Umami analytics (cookie-free). Only rendered when UMAMI_WEBSITE_ID is set. --%>
+    <script
+      :if={website_id = Layouts.umami_website_id()}
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id={website_id}
+    >
+    </script>
   </head>
   <body>
     {@inner_content}
