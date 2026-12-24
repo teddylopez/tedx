@@ -21,6 +21,13 @@ defmodule TedxWeb.PageControllerTest do
     end
   end
 
+  test "the footer shows the current year", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200)
+
+    assert html =~ "#{Date.utc_today().year} All Rights Reserved"
+    refute html =~ "2021 All Rights Reserved"
+  end
+
   test "unknown routes return 404", %{conn: conn} do
     assert conn |> get("/nope") |> html_response(404)
   end

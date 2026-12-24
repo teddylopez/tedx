@@ -181,7 +181,7 @@ defmodule TedxWeb.Layouts do
             <.link href={~p"/"} class="brand">tedlopez</.link>
             <div class="details">
               <small>240-271-7135 · tedmlopez@gmail.com</small>
-              <small>tedlopez ©️ 2021 All Rights Reserved</small>
+              <small>tedlopez © {Date.utc_today().year} All Rights Reserved</small>
             </div>
             <div class="icons">
               <a
