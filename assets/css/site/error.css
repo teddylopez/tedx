@@ -161,7 +161,7 @@
     margin-bottom: 18px;
     font-family: var(--font-display);
     font-style: var(--display-style, normal);
-    font-size: 52px;
+    font-size: clamp(22px, 7vw, 52px);
     font-weight: var(--display-weight, 400);
     line-height: 1.05;
     color: rgb(255, 23, 68);
@@ -171,12 +171,8 @@
       #000 1px -1px 0,
       #000 -1px 1px 0,
       #000 5px 5px 0;
-    transform: rotate(-3deg);
+    transform: rotate(calc(var(--headline-tilt, 1) * -3deg));
     transform-origin: left center;
-
-    @media screen and (max-width: 768px) {
-      font-size: 40px;
-    }
   }
 
   p.error-text {

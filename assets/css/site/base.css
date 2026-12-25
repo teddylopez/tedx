@@ -1,5 +1,31 @@
 /* Global rules. Ported from legacy assets/css/app.scss. */
 
+/* Self-hosted fonts (SIL Open Font License; see priv/static/fonts/OFL-*.txt).
+   Latin subset, which covers everything on the site. */
+@font-face {
+  font-family: "Bungee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bungee-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-700-latin.woff2") format("woff2");
+}
+
 @layer base {
   /* Shared colors for the portfolio pages' sticker-board look. */
   :root {
@@ -8,10 +34,18 @@
     --paper: #fffdf6;
     --postit: #fff59d;
 
-    /* Fonts. --display-weight and --display-style are unset by default, so
-       each headline keeps its own weight; the dev font preview sets them. */
-    --font-display: "Permanent Marker", cursive;
-    --font-body: "Roboto Mono", monospace;
+    /* Fonts (self-hosted, see @font-face below). Bungee has a single
+       weight, so headlines use it as-is rather than a synthesized bold. Try
+       other pairings in development with the font preview panel. */
+    --font-display: "Bungee", sans-serif;
+    --font-body: "IBM Plex Mono", monospace;
+    --display-weight: 400;
+    --display-style: normal;
+
+    /* Multiplier for the headline angles: 0 = straight (the default; Bungee
+       is sign lettering), 1 = tilted as with the old marker font. Stickers,
+       tags, and notes keep their tilt either way. */
+    --headline-tilt: 0;
   }
 
   * {

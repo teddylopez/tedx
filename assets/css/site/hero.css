@@ -57,9 +57,10 @@
         max-width: 600px;
 
         @media screen and (max-width:768px) {
-          font-size: 55px;
-          line-height: 0.8;
-          transform: rotate(-9deg);
+          /* Scales with the screen so the wide display font fits phones. */
+          font-size: clamp(30px, 11vw, 55px);
+          line-height: 0.95;
+          transform: rotate(calc(var(--headline-tilt, 1) * -9deg));
         }
       }
 
@@ -73,7 +74,7 @@
           margin-top: 2rem;
           font-size: 12px;
           line-height: 0.8;
-          transform: rotate(-9deg);
+          transform: rotate(calc(var(--headline-tilt, 1) * -9deg));
         }
       }
     }

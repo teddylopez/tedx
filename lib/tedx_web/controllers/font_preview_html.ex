@@ -9,6 +9,8 @@ defmodule TedxWeb.FontPreviewHTML do
         <meta charset="utf-8" />
         <title>Font preview · dev</title>
         <link href={TedxWeb.FontPreview.google_fonts_url()} rel="stylesheet" />
+        <%!-- For the self-hosted site fonts (@font-face in base.css). --%>
+        <link rel="stylesheet" href={~p"/assets/app.css"} />
         <style>
           body { margin: 0; padding: 32px; background: #1b1b1f; color: #eee; font: 14px -apple-system, Helvetica, sans-serif; }
           h1 { margin: 0 0 6px; font-size: 22px; }
@@ -35,13 +37,13 @@ defmodule TedxWeb.FontPreviewHTML do
               <span class="label">{String.upcase(p.label)}</span>
               <div
                 class="display"
-                style={"font-family:#{p.display};font-weight:#{p.weight || 400};font-style:#{p.style || "normal"};font-size:54px"}
+                style={"font-family:#{p.display || "Bungee"};font-weight:#{p.weight || 400};font-style:#{p.style || "normal"};font-size:54px"}
               >
                 Full Stack Developer
               </div>
             </div>
-            <div class="body" style={"font-family:#{p.body}"}>
-              <div style={"font-family:#{p.display};font-weight:#{p.weight || 400};font-style:#{p.style || "normal"};font-size:34px;margin-bottom:8px"}>
+            <div class="body" style={"font-family:#{p.body || "'IBM Plex Mono', monospace"}"}>
+              <div style={"font-family:#{p.display || "Bungee"};font-weight:#{p.weight || 400};font-style:#{p.style || "normal"};font-size:34px;margin-bottom:8px"}>
                 Technical Skills
               </div>
               <div style="line-height:1.6">

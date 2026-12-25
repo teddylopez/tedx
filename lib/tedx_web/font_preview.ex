@@ -7,19 +7,29 @@ defmodule TedxWeb.FontPreview do
   the candidate fonts and renders `panel/1`: a small picker that sets the
   `--font-display`, `--font-body`, `--display-weight`, and `--display-style`
   CSS variables (see assets/css/site/base.css). The choice is kept in
-  localStorage, and `?font=<key>` in any URL selects a pairing. `/dev/fonts`
-  shows them side by side.
+  localStorage, and `?font=<key>` in any URL selects a pairing (`?tilt=on`
+  tilts the headlines). `/dev/fonts` shows them side by side.
   """
   use Phoenix.Component
 
   @pairings [
+    # Whatever base.css sets (--font-display / --font-body): no overrides.
     %{
-      key: "marker",
-      label: "Permanent Marker + Roboto Mono (current)",
-      display: "'Permanent Marker', cursive",
-      body: "'Roboto Mono', monospace",
+      key: "default",
+      label: "Site default (Bungee + IBM Plex Mono)",
+      display: nil,
+      body: nil,
       weight: nil,
       style: nil,
+      families: []
+    },
+    %{
+      key: "marker",
+      label: "Permanent Marker + Roboto Mono (the old look)",
+      display: "'Permanent Marker', cursive",
+      body: "'Roboto Mono', monospace",
+      weight: "600",
+      style: "normal",
       families: ["Permanent+Marker", "Roboto+Mono:wght@400;700"]
     },
     %{
@@ -129,6 +139,9 @@ defmodule TedxWeb.FontPreview do
         <option :for={{label, key} <- @options} value={key}>{label}</option>
       </select>
       <a href="/dev/fonts" style="margin-left:8px;color:#ffc9d2">compare all</a>
+      <label style="display:block;margin-top:6px">
+        <input type="checkbox" id="font-preview-tilt" /> tilted headlines
+      </label>
     </div>
     <script>
       (() => {
@@ -159,6 +172,22 @@ defmodule TedxWeb.FontPreview do
 
         select.addEventListener("change", () => apply(select.value))
         apply(localStorage.getItem(KEY))
+
+        // Headline tilt: checked sets --headline-tilt to 1 (the site default is straight).
+        const tilt = document.getElementById("font-preview-tilt")
+        const applyTilt = (on) => {
+          on ? document.documentElement.style.setProperty("--headline-tilt", "1")
+             : document.documentElement.style.removeProperty("--headline-tilt")
+          tilt.checked = on
+          localStorage.setItem(KEY + "-tilt", on ? "on" : "off")
+        }
+        if (url.searchParams.has("tilt")) {
+          localStorage.setItem(KEY + "-tilt", url.searchParams.get("tilt"))
+          url.searchParams.delete("tilt")
+          history.replaceState(null, "", url)
+        }
+        tilt.addEventListener("change", () => applyTilt(tilt.checked))
+        applyTilt(localStorage.getItem(KEY + "-tilt") === "on")
       })()
     </script>
     """

@@ -20,13 +20,20 @@
     <meta name="apple-mobile-web-app-title" content="tedlopez" />
     <meta name="application-name" content="tedlopez" />
     <meta name="theme-color" content="#010606" />
+    <%!-- Self-hosted fonts (see base.css); preload the two used above the fold. --%>
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href={~p"/fonts/bungee-400-latin.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href={~p"/fonts/ibm-plex-mono-400-latin.woff2"}
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href={~p"/assets/app.css"} />
     <%!-- Dev-only font switcher (TedxWeb.FontPreview); never rendered in production. --%>

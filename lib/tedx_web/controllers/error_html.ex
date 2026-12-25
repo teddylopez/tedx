@@ -32,10 +32,6 @@ defmodule TedxWeb.ErrorHTML do
         <meta name="robots" content="noindex" />
         <title>{@title} · Ted López</title>
         <link rel="icon" href={~p"/favicon.ico"} sizes="16x16 32x32 48x48" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Permanent+Marker&display=swap"
-          rel="stylesheet"
-        />
         <link rel="stylesheet" href={~p"/assets/app.css"} />
       </head>
       <body>

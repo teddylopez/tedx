@@ -21,19 +21,17 @@
         font-family: var(--font-display);
         font-weight: var(--display-weight, 400);
         font-style: var(--display-style, normal);
-        transform: rotate(-4deg);
+        transform: rotate(calc(var(--headline-tilt, 1) * -4deg));
         padding: 5px;
         cursor: pointer;
         text-decoration: none;
         color: rgb(255, 23, 68);
         text-shadow: rgb(0 0 0) 3px 3px 0px, rgb(0 0 0) -1px -1px 0px, rgb(0 0 0) 1px -1px 0px, rgb(0 0 0) -1px 1px 0px, rgb(0 0 0) 5px 5px 0;
-        font-size: 8rem;
+        /* Scales with the screen (the display font is wide), up to 8rem. */
+        font-size: clamp(1.75rem, 8.5vw, 8rem);
         position: relative;
         z-index: 2;
         text-align: center;
-        @media screen and (max-width: 900px) {
-          font-size: 3rem;
-        }
       }
     }
   }

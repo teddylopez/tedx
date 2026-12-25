@@ -57,7 +57,7 @@
       rgb(0 0 0) 1px -1px 0,
       rgb(0 0 0) -1px 1px 0,
       rgb(0 0 0) 5px 5px 0;
-    transform: rotate(-3deg);
+    transform: rotate(calc(var(--headline-tilt, 1) * -3deg));
     transform-origin: left center;
     margin-bottom: 18px;
     overflow-wrap: anywhere;
