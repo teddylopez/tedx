@@ -216,7 +216,11 @@ defmodule TedxWeb.Layouts do
           <div class="inner-content">
             <.link href={~p"/"} class="brand">tedlopez</.link>
             <div class="details">
-              <small>240-271-7135 · tedmlopez@gmail.com</small>
+              <small class="contact">
+                <a href="tel:+12402717135" class="contact-link">240-271-7135</a>
+                <span class="contact-sep" aria-hidden="true">·</span>
+                <a href="mailto:tedmlopez@gmail.com" class="contact-link">tedmlopez@gmail.com</a>
+              </small>
               <small>tedlopez © {Date.utc_today().year} All Rights Reserved</small>
             </div>
             <div class="icons">

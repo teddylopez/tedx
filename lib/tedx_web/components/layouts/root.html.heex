@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <%!-- Stop iOS turning phone numbers into its own styled links (the footer links them itself). --%>
+    <meta name="format-detection" content="telephone=no" />
     <meta name="csrf-token" content={get_csrf_token()} />
     <.live_title default={TedxWeb.SEO.default_title()}>{assigns[:page_title]}</.live_title>
     <.seo_meta

@@ -1,66 +1,100 @@
-/* Site footer. Ported from legacy footer.scss. */
+/* Site footer. Sizes to its content (it used to have a fixed height, which
+   cut off the icons once the columns stacked on phones). */
 
 @layer components {
   footer {
+    padding: 24px 20px;
     background-color: rgb(1, 6, 6);
-    height: 80px;
-    padding: 20px;
-    margin-bottom: 0;
-    @media screen and (max-width: 1000px) {
-      height: 160px;
+
+    div.container,
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
     }
 
-    div.container {
+    div.inner-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      color: #fff;
+
+      /* Phones and tablets: one centered column. */
+      @media screen and (max-width: 900px) {
+        flex-direction: column;
+        gap: 16px;
+        padding: 8px 0;
+        text-align: center;
+      }
+    }
+
+    a.brand {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+
+      &:hover {
+        color: #ff1744;
+      }
+    }
+
+    div.details {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 4px;
+      line-height: 1.5;
+    }
+
+    /* Phone and email: one line on wide screens, stacked on narrow ones. */
+    small.contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 8px;
+
+      @media screen and (max-width: 900px) {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+    }
+
+    span.contact-sep {
+      @media screen and (max-width: 900px) {
+        display: none;
+      }
+    }
+
+    a.contact-link {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: #ff1744;
+        text-decoration: underline;
+      }
+    }
+
+    div.icons {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      max-width: 1100px;
-      margin: 0 auto;
+      width: 240px;
 
-      section {
-        max-width: 1000px;
-        width: 100%;
+      @media screen and (max-width: 900px) {
+        justify-content: center;
+        gap: 40px;
+        width: auto;
+      }
 
-        div.inner-content {
-          color: white;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          max-width: 1100px;
-          @media screen and (max-width: 900px) {
-            flex-direction: column;
-          }
+      a {
+        display: flex;
+        align-items: center;
+        padding: 8px; /* a comfortable tap target */
+        color: #fff;
 
-          div.details {
-            display: flex;
-            flex-direction: column;
-            @media screen and (max-width: 900px) {
-              margin: 1rem 0;
-            }
-          }
-
-          div.icons {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 240px;
-          }
-
-          a {
-            color: rgb(255, 255, 255);
-            justify-self: start;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            font-weight: bold;
-
-            &:hover {
-              color: #ff1744;
-            }
-          }
+        &:hover {
+          color: #ff1744;
         }
       }
     }
