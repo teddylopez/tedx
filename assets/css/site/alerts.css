@@ -39,10 +39,15 @@
     }
   }
 
+  /* Sits just under its field, lined up with the field's text. The fields'
+     own 12px margins collapse with these, leaving an 8px gap above. */
   .invalid-feedback {
     color: #a94442;
     display: block;
-    margin: -1rem 0 2rem;
+    margin: -4px 0 16px;
+    padding-left: 14px;
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   button[type="submit"]:disabled {

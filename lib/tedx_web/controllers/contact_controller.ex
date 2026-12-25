@@ -2,11 +2,27 @@ defmodule TedxWeb.ContactController do
   use TedxWeb, :controller
 
   alias Tedx.HateMail
+  alias TedxWeb.Home.Contact
 
   # The form posts to /contact#contact, so re-rendered pages scroll back to
   # the form; successful sends redirect to the same spot.
   def create(conn, %{"hate_mail" => params}) do
-    case HateMail.submit(params) do
+    case Contact.form_age(params["started"]) do
+      # No valid timestamp: a page left open for over a week (or a script).
+      # Ask again rather than dropping it, in case it's a person.
+      nil ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> put_flash(:error, "Sorry, that form expired. Please send it again.")
+        |> render_home(params, [])
+
+      form_age ->
+        submit(conn, params, form_age)
+    end
+  end
+
+  defp submit(conn, params, form_age) do
+    case HateMail.submit(params, form_age: form_age) do
       :ok ->
         conn
         |> put_flash(:info, "Hate mail sent!")

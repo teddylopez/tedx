@@ -6,6 +6,28 @@ defmodule TedxWeb.Home.Contact do
     to_form(Map.take(params, ~w(name email message)), as: :hate_mail, errors: errors)
   end
 
+  @token_salt "contact form"
+  # Long enough for a tab left open over a weekend.
+  @token_max_age 7 * 24 * 60 * 60
+
+  @doc "A signed timestamp of when the form was rendered (its hidden `started` field)."
+  def started_token do
+    Phoenix.Token.sign(TedxWeb.Endpoint, @token_salt, System.system_time(:millisecond))
+  end
+
+  @doc """
+  How many milliseconds the form was open, from its `started` token; `nil` if
+  the token is missing, tampered with, or more than a week old.
+  """
+  def form_age(token) when is_binary(token) do
+    case Phoenix.Token.verify(TedxWeb.Endpoint, @token_salt, token, max_age: @token_max_age) do
+      {:ok, started} when is_integer(started) -> System.system_time(:millisecond) - started
+      _ -> nil
+    end
+  end
+
+  def form_age(_token), do: nil
+
   attr :form, Phoenix.HTML.Form, required: true
 
   def contact(assigns) do
@@ -56,6 +78,9 @@ defmodule TedxWeb.Home.Contact do
               <input type="text" name="hate_mail[website]" tabindex="-1" autocomplete="off" />
             </label>
           </div>
+
+          <%!-- When the form was rendered: see Tedx.HateMail's minimum time on the page. --%>
+          <input type="hidden" name="hate_mail[started]" value={started_token()} />
 
           <div class="button-container">
             <button type="submit" class="submit" data-umami-event="contact-submit">
