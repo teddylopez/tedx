@@ -12,7 +12,7 @@ defmodule TedxWeb.Home.Contact do
     ~H"""
     <div id="contact" class="section light">
       <div class="form-container">
-        <h1 class="header">Contact Me</h1>
+        <h2 class="header">Contact Me</h2>
         <.form for={@form} id="contact-form" action={~p"/contact" <> "#contact"} method="post">
           <input
             type="text"

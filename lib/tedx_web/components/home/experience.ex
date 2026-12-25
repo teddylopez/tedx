@@ -22,16 +22,16 @@ defmodule TedxWeb.Home.Experience do
     ~H"""
     <div id="experience" class="section dark">
       <div class="resume">
-        <h1 class="header">Experience</h1>
+        <h2 class="header">Experience</h2>
         <.timeline entries={@jobs} />
 
-        <h1 class="header">Education</h1>
+        <h2 class="header">Education</h2>
         <.timeline entries={@education} />
 
-        <h1 class="header">Training</h1>
+        <h2 class="header">Training</h2>
         <div class="training-list">
           <div :for={{category, courses} <- @training} class="category-group">
-            <h2>{Experience.label_category(category)}</h2>
+            <h3>{Experience.label_category(category)}</h3>
             <ul class="course-list">
               <li :for={course <- courses} class="course-link">
                 <a href={course.link} target="_blank" rel="noopener">{course.title}</a>
@@ -58,7 +58,7 @@ defmodule TedxWeb.Home.Experience do
           <p class="timeline-dates">{entry.timeline}</p>
         </div>
         <div class="timeline-what">
-          <h2 class="timeline-title">{entry.title}</h2>
+          <h3 class="timeline-title">{entry.title}</h3>
           <p :if={entry.details != ""} class="timeline-desc">{entry.details}</p>
         </div>
       </li>

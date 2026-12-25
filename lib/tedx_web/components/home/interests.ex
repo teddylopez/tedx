@@ -8,7 +8,7 @@ defmodule TedxWeb.Home.Interests do
         <div class="inner-content">
           <div class="text-box">
             <p class="caption">What Else</p>
-            <h1 class="header">INTERESTS</h1>
+            <h2 class="header">INTERESTS</h2>
             <p class="details">
               Florida transplant that enjoys sports and live music.
               Musician, surfer, member of the Washingtonian Pizza Society.

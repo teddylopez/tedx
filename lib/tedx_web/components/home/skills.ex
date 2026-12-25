@@ -8,7 +8,7 @@ defmodule TedxWeb.Home.Skills do
         <div class="inner-content">
           <div class="text-box">
             <p class="caption">Skills</p>
-            <h1 class="header">TECHNICAL SKILLS</h1>
+            <h2 class="header">TECHNICAL SKILLS</h2>
             <dl class="details skills-list">
               <div>
                 <dt>Languages &amp; frameworks</dt>

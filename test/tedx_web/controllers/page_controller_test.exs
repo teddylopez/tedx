@@ -35,7 +35,16 @@ defmodule TedxWeb.PageControllerTest do
 
     assert length(Regex.scan(~r/class="timeline-entry"/, html)) == entries
     assert html =~ ~s(<p class="timeline-years">2021 – Present</p>)
-    assert html =~ ~s(<h2 class="timeline-title">Web Developer</h2>)
+    assert html =~ ~s(<h3 class="timeline-title">Web Developer</h3>)
+  end
+
+  test "the home page has one h1, with the sections as h2s", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200)
+
+    assert Regex.scan(~r/<h1[ >]/, html) |> length() == 1
+    assert html =~ ~s(<h1 class="header">TED LÓPEZ</h1>)
+    assert html =~ ~s(<h2 class="header">TECHNICAL SKILLS</h2>)
+    assert html =~ ~s(<h2 class="header">Contact Me</h2>)
   end
 
   test "the hero video has no src, so phones don't download it", %{conn: conn} do
