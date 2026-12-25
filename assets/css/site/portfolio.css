@@ -42,9 +42,10 @@
 
   /* Same treatment as "View My Work" on the home page and project titles. */
   h1.work-heading {
-    font-family: "Permanent Marker", cursive;
+    font-family: var(--font-display);
+    font-style: var(--display-style, normal);
     font-size: 64px;
-    font-weight: 400;
+    font-weight: var(--display-weight, 400);
     line-height: 1.05;
     color: var(--red);
     text-shadow:

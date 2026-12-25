@@ -18,7 +18,9 @@
       }
 
       a {
-        font-family: "Permanent Marker", cursive;
+        font-family: var(--font-display);
+        font-weight: var(--display-weight, 400);
+        font-style: var(--display-style, normal);
         transform: rotate(-4deg);
         padding: 5px;
         cursor: pointer;

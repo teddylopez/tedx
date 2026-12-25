@@ -7,13 +7,18 @@
     --red: rgb(255, 23, 68);
     --paper: #fffdf6;
     --postit: #fff59d;
+
+    /* Fonts. --display-weight and --display-style are unset by default, so
+       each headline keeps its own weight; the dev font preview sets them. */
+    --font-display: "Permanent Marker", cursive;
+    --font-body: "Roboto Mono", monospace;
   }
 
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: "Roboto Mono", monospace;
+    font-family: var(--font-body);
   }
 
   html {

@@ -67,12 +67,13 @@
           }
 
           h1.header {
-            font-family: "Permanent Marker", cursive;
+            font-family: var(--font-display);
+            font-style: var(--display-style, normal);
             transform: rotate(-4deg);
             margin-bottom: 24px;
             font-size: 48px;
             line-height: 1.1;
-            font-weight: 600;
+            font-weight: var(--display-weight, 600);
           }
 
           p.details {
@@ -143,7 +144,9 @@
     }
 
     h1.header {
-      font-family: "Permanent Marker", cursive;
+      font-family: var(--font-display);
+      font-weight: var(--display-weight, 700);
+      font-style: var(--display-style, normal);
       transform: rotate(-4deg);
       color: rgb(255, 23, 68);
       text-align: center;
@@ -352,7 +355,9 @@
       }
 
       h1 {
-        font-family: "Permanent Marker", cursive;
+        font-family: var(--font-display);
+        font-weight: var(--display-weight, 700);
+        font-style: var(--display-style, normal);
         transform: rotate(-4deg);
         color: rgb(255, 23, 68);
         text-align: center;

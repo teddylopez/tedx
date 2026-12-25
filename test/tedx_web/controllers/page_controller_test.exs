@@ -46,6 +46,12 @@ defmodule TedxWeb.PageControllerTest do
     refute video =~ ~r{\ssrc=}
   end
 
+  test "the dev-only font preview isn't rendered outside development", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200)
+
+    refute html =~ "font-preview"
+  end
+
   test "the footer shows the current year", %{conn: conn} do
     html = conn |> get(~p"/") |> html_response(200)
 

@@ -159,9 +159,10 @@
   /* Same treatment as "View My Work" and the project titles. */
   h1.error-heading {
     margin-bottom: 18px;
-    font-family: "Permanent Marker", cursive;
+    font-family: var(--font-display);
+    font-style: var(--display-style, normal);
     font-size: 52px;
-    font-weight: 400;
+    font-weight: var(--display-weight, 400);
     line-height: 1.05;
     color: rgb(255, 23, 68);
     text-shadow:
