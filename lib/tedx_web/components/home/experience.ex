@@ -15,8 +15,7 @@ defmodule TedxWeb.Home.Experience do
           Enum.map(
             Experience.education(),
             &%{org: &1.school, title: &1.about, timeline: &1.timeline, details: &1.details}
-          ),
-        training: Experience.training()
+          )
       )
 
     ~H"""
@@ -27,18 +26,6 @@ defmodule TedxWeb.Home.Experience do
 
         <h2 class="header">Education</h2>
         <.timeline entries={@education} />
-
-        <h2 class="header">Training</h2>
-        <div class="training-list">
-          <div :for={{category, courses} <- @training} class="category-group">
-            <h3>{Experience.label_category(category)}</h3>
-            <ul class="course-list">
-              <li :for={course <- courses} class="course-link">
-                <a href={course.link} target="_blank" rel="noopener">{course.title}</a>
-              </li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
     """

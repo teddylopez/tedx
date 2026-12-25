@@ -13,11 +13,4 @@ defmodule Tedx.ExperienceTest do
       assert Experience.years("February 2017 – September 2017") == "2017"
     end
   end
-
-  test "every training group has a label and at least one course" do
-    for {category, courses} <- Experience.training() do
-      assert is_binary(Experience.label_category(category))
-      assert courses != []
-    end
-  end
 end

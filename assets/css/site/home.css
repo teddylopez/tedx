@@ -267,63 +267,6 @@
       line-height: 1.65;
       color: rgba(255, 255, 255, 0.88);
     }
-
-    div.training-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px 48px;
-      margin-top: 36px;
-
-      @media screen and (max-width: 700px) {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      div.category-group {
-
-        h3 {
-          margin-bottom: 4px;
-          font-size: 18px;
-        }
-
-        /* Courses on one wrapping line per group, separated by dots. */
-        ul.course-list {
-          list-style: none;
-          line-height: 1.6;
-        }
-
-        li.course-link {
-          display: inline;
-          margin-right: 10px;
-
-          /* Separator hangs off the end of the previous course's link (no
-             whitespace in between to break at), so a wrapped line never
-             starts with a dot. */
-          &:not(:last-child) a::after {
-            content: "·";
-            margin-left: 10px;
-            color: #ff1744;
-          }
-
-          a {
-            color: rgb(255, 255, 255);
-            text-decoration: none;
-            font-size: 15px;
-
-            &:hover {
-              color: #ff1744;
-            }
-          }
-        }
-        @media screen and (max-width: 900px) {
-          padding: 10px 0;
-
-          li.course-link a {
-            font-size: 14px;
-          }
-        }
-      }
-    }
   }
 
   #interests {
