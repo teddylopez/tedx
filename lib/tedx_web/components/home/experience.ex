@@ -34,9 +34,11 @@ defmodule TedxWeb.Home.Experience do
         <div class="training-list">
           <div :for={{category, courses} <- @training} class="category-group">
             <h2>{Experience.label_category(category)}</h2>
-            <div :for={course <- courses} class="course-link">
-              <a href={course.link} target="_blank" rel="noopener">{course.title}</a>
-            </div>
+            <ul class="course-list">
+              <li :for={course <- courses} class="course-link">
+                <a href={course.link} target="_blank" rel="noopener">{course.title}</a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

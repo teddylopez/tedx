@@ -9,9 +9,20 @@ defmodule TedxWeb.Home.Skills do
           <div class="text-box">
             <p class="caption">Skills</p>
             <h1 class="header">TECHNICAL SKILLS</h1>
-            <p class="details">
-              Elixir, Phoenix, LiveView, Ecto, Ruby on Rails, JavaScript, Angular/React/Vue frameworks/libraries, Node.js, Alpine.js, Swift, Python, data visualization, object-oriented programming, functional programming, SQL, Postgresql and relational databases, responsive design
-            </p>
+            <dl class="details skills-list">
+              <div>
+                <dt>Languages &amp; frameworks</dt>
+                <dd>
+                  Elixir, Phoenix and LiveView, Ruby, Ruby on Rails, JavaScript, React, Angular, Vue, Python, Swift, SQL
+                </dd>
+              </div>
+              <div>
+                <dt>Also</dt>
+                <dd>
+                  Data visualization, responsive design, functional and object-oriented programming
+                </dd>
+              </div>
+            </dl>
           </div>
           <div class="image-box">
             <div class="image-wrapper">

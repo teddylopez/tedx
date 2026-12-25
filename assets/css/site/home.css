@@ -147,18 +147,32 @@
     }
 
     div.job-details {
-      margin: 10px 0 50px;
+      margin: 10px 0 36px;
 
       h2 {
-        font-size: 1.75rem;
+        font-size: 22px;
+        line-height: 1.3;
         color: rgb(255, 255, 255);
         @media screen and (max-width: 900px) {
-          font-size: 20px;
+          font-size: 18px;
         }
       }
 
+      /* Company or degree, then dates (dimmed so the title leads). */
+      h3 {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      h3 + h3 {
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
       div.job-description {
-        margin-top: 1rem;
+        margin-top: 0.75rem;
+        font-size: 15px;
+        line-height: 1.6;
       }
     }
 
@@ -166,11 +180,30 @@
       div.category-group {
         margin-bottom: 20px;
 
-        div.course-link {
+        h2 {
+          margin-bottom: 4px;
+          font-size: 18px;
+        }
+
+        /* Courses on one wrapping line per group, separated by dots. */
+        ul.course-list {
+          list-style: none;
+          line-height: 1.6;
+        }
+
+        li.course-link {
+          display: inline;
+
+          & + li.course-link::before {
+            content: "·";
+            margin: 0 10px;
+            color: #ff1744;
+          }
+
           a {
             color: rgb(255, 255, 255);
             text-decoration: none;
-            font-size: 18px;
+            font-size: 15px;
 
             &:hover {
               color: #ff1744;
@@ -180,10 +213,8 @@
         @media screen and (max-width: 900px) {
           padding: 10px 0;
 
-          div.course-link {
-            a {
-              font-size: 16px;
-            }
+          li.course-link a {
+            font-size: 14px;
           }
         }
       }
@@ -265,6 +296,30 @@
           }
         }
       }
+    }
+  }
+
+  /* Technical skills as labeled lines (dt/dd), styled like the details text. */
+  #skills dl.skills-list {
+    max-width: 440px;
+    margin-bottom: 35px;
+    font-size: 18px;
+    line-height: 24px;
+
+    div + div {
+      margin-top: 12px;
+    }
+
+    dt {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgb(255, 23, 68);
+    }
+
+    dd {
+      margin: 0;
     }
   }
 

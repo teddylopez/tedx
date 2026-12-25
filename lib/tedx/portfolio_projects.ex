@@ -19,7 +19,7 @@ defmodule Tedx.PortfolioProjects do
       title: "scouted",
       subtitle: "Not another baseball project!",
       desc:
-        "Scouted is an ongoing baseball project that was originally built with Ruby on Rails. Right now it's a basic scouting report app that I plan to keep building out into a complete baseball operations website, similar to what I work on professionally with the Rays and previously with the Nationals. I've been transitioning towards Elixir and it's related framework Phoenix, and have used this project as my main method of learning both. Learning new languages, technologies, and paradigms like functional programming, Ecto, and LiveView has been challenging and fun. I love how LiveView can provide nearly all of the real-time interactivity of a React or Vue Single Page Application, without having to build out a significant amount of JavaScript. I think Elixir and Phoenix can make a huge impact on web development, and I'm excited to work more with both.",
+        "A baseball scouting report app, first built in Ruby on Rails and rebuilt in Elixir and Phoenix as my way of learning both. The goal is a complete baseball operations site like the ones I build professionally for the Rays, and before that the Nationals. LiveView gives it the real-time feel of a React or Vue app without much JavaScript.",
       tech: ["Phoenix", "Elixir", "tailwindcss", "Alpine.js", "LiveView"],
       demo: :offline,
       private: true,
@@ -30,8 +30,8 @@ defmodule Tedx.PortfolioProjects do
       title: "Stat Lines",
       subtitle: "Good day at the plate",
       desc:
-        "Stat Lines is a basic JavaScript application that displays baseball player stats for a given game. Data is initially fetched from the backend on page-load, and uses 'infinite scrolling' that fetches more data when a user scrolls to the bottom of the table. The stat table itself is a reusable component that has the flexibilty to render different stat types depending on the player.",
-      tech: ["React", "Node.js", "Postgresql"],
+        "Stat Lines is a basic JavaScript application that displays baseball player stats for a given game. Data is initially fetched from the backend on page-load, and uses 'infinite scrolling' that fetches more data when a user scrolls to the bottom of the table. The stat table itself is a reusable component that has the flexibility to render different stat types depending on the player.",
+      tech: ["React", "Node.js", "PostgreSQL"],
       demo: :offline,
       git: "https://github.com/teddylopez/stat-lines"
     },
@@ -40,8 +40,8 @@ defmodule Tedx.PortfolioProjects do
       title: "Pitcher Trends",
       subtitle: "I think his arm's about to fall off!",
       desc:
-        "A simple Ruby on Rails data visualization application that displays baseball pitcher trends over the course of a season. It can help highlight potential performance irregularities or health risks. Built using Ruby on Rails, Postgresql, and JavaScript library ChartJS.",
-      tech: ["Ruby on Rails", "Postgresql", "ChartJS"],
+        "A simple Ruby on Rails data visualization application that displays baseball pitcher trends over the course of a season. It can help highlight potential performance irregularities or health risks. Built using Ruby on Rails, PostgreSQL, and JavaScript library ChartJS.",
+      tech: ["Ruby on Rails", "PostgreSQL", "ChartJS"],
       demo: :offline,
       git: "https://github.com/teddylopez/pitcher_trends"
     },
@@ -70,8 +70,8 @@ defmodule Tedx.PortfolioProjects do
       title: "tedtracker",
       subtitle: "An enterprise-ready time management application",
       desc:
-        "Big Brother Ted is watching. Enter in your weekly hours or get fired! This time-management software built with Ruby on Rails and Postgresql allows employees to enter weekly billable hours or request overtime while administrators can approve or reject each submission through an admin dashboard. Custom-built tasks remind users via email to enter in all of their time by the end of the week, while admins recieve text messages when there are outstanding employee submissions that need apporoval. Get back to work!",
-      tech: ["Ruby on Rails", "Postgresql", "Twilio API"],
+        "Big Brother Ted is watching. Enter your weekly hours or get fired! Employees submit billable hours and overtime requests, and admins approve or reject them from a dashboard. Scheduled jobs email reminders to log time and text admins through Twilio when submissions are waiting. Built with Ruby on Rails and PostgreSQL.",
+      tech: ["Ruby on Rails", "PostgreSQL", "Twilio API"],
       demo: nil,
       git: "https://github.com/teddylopez/tedtracker"
     },
@@ -110,8 +110,8 @@ defmodule Tedx.PortfolioProjects do
       title: "tedspace",
       subtitle: "My second portfolio website",
       desc:
-        "tedspace is my second portfolio website built using Ruby on Rails and Postgresql. Photos and videos are hosted on AWS, blog posts were rarely updated, and there's an entire page dedicated to the worst of twitter.",
-      tech: ["Ruby on Rails", "Postgresql", "AWS", "TwitterAPI"],
+        "tedspace is my second portfolio website built using Ruby on Rails and PostgreSQL. Photos and videos are hosted on AWS, blog posts were rarely updated, and there's an entire page dedicated to the worst of twitter.",
+      tech: ["Ruby on Rails", "PostgreSQL", "AWS", "TwitterAPI"],
       demo: :offline,
       git: "https://github.com/teddylopez/tedspace"
     },
@@ -149,7 +149,7 @@ defmodule Tedx.PortfolioProjects do
       title: "tedmetrics",
       subtitle: "Like Google Analytics if it was made by Ted",
       desc:
-        "tedmetrics is a website analytics project that was also part of the Bloc curriculum. Users are able to insert a code snippet within an application that they would like to track and view the data within this application. It uses the Chartick and Groupdate gems to display those images in colorful graphs on the application show pages. A lot of my day-to-day at my current profession is analyzing website data, and I've always been interested in learning how those tools work. Users insert a custom JavaScript snippet into projects of their choice, which fires off a JSON object when an event is triggered. An external API call is made, and the event is recorded within tedmetrics.",
+        "A website analytics app from the Bloc curriculum. Users add a JavaScript snippet to their own sites; each tracked event is sent as JSON to the tedmetrics API and charted with the Chartkick and Groupdate gems. Analyzing website data was a big part of my job at the time, and I wanted to see how those tools work.",
       tech: ["Ruby on Rails", "JavaScript", "ChartJS"],
       demo: :offline,
       git: "https://github.com/teddylopez/tedmetrics"
@@ -159,7 +159,7 @@ defmodule Tedx.PortfolioProjects do
       title: "tedness",
       subtitle: "A music player app",
       desc:
-        "tedness is another project from Bloc's website development class. It's a music player site, built using the React JS library. It was my first experience building a full project with React. When I took the Bloc course, we built this project multiple times: first with plain Javascript, then with incorporated jQuery, and then in Angular. However after completing the course, the curriculum changed -- substituting Angular with React. I've been interested in React since first hearing about it and had experimented with it in my free time. I decided to continue with this new part of the curriculum, and build this project after having already completed the class. Learning a new language or framework can take time. I spent about a week learning about React before jumping into this project, and having already worked with Angular I found it fairly similar. I like the idea of single page applications, encapsulating components that manage their own state. Programming in general is all about breaking down problems into manageable pieces, which is fundamental to SPAs and React. The project consists of a landing page, a library page which holds all of the albums, and then the album page. I spent a significant amount of time styling the pages to give them a unique, clean look, while using Bootstrap to assist in making it responsive. I'm looking forward to building more robust applications with Redux in the near future.",
+        "A music player site built with React for Bloc's web development course. It has a landing page, an album library, and album pages, styled with Bootstrap to work on any screen. I'd built the same project in plain JavaScript, jQuery, and Angular first, so it was my first full project in React.",
       tech: ["JavaScript", "Angular", "React", "Bootstrap"],
       demo: :offline,
       git: "https://github.com/teddylopez/tedness"
@@ -179,7 +179,7 @@ defmodule Tedx.PortfolioProjects do
       title: "monthlyVue",
       subtitle: "Let's reschedule... a calendar application using Vue.js",
       desc:
-        "What's the action? Check your schedge with this calendar app built with Vue.js. It makes use of Vuetify for frontend styling and Google Firebase for it's backend database.",
+        "What's the action? Check your schedge with this calendar app built with Vue.js. It makes use of Vuetify for frontend styling and Google Firebase for its backend database.",
       tech: ["Vue.js", "Vuetify", "Firebase"],
       demo: :offline,
       git: "https://github.com/teddylopez/monthly-vue"

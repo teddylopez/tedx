@@ -34,7 +34,7 @@ defmodule TedxWeb.SEO do
       text
     else
       case whole_sentences(text, max) do
-        fitting when byte_size(fitting) >= 60 -> fitting
+        fitting when byte_size(fitting) >= 40 -> fitting
         _ -> at_word(text, max)
       end
     end
