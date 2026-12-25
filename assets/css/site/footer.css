@@ -46,25 +46,6 @@
       line-height: 1.5;
     }
 
-    /* Phone and email: one line on wide screens, stacked on narrow ones. */
-    small.contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 8px;
-
-      @media screen and (max-width: 900px) {
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-      }
-    }
-
-    span.contact-sep {
-      @media screen and (max-width: 900px) {
-        display: none;
-      }
-    }
-
     a.contact-link {
       color: inherit;
       text-decoration: none;

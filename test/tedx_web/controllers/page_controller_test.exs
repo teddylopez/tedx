@@ -7,9 +7,22 @@ defmodule TedxWeb.PageControllerTest do
 
       assert html =~ ~r{<title[^>]*>Ted López · Full Stack Developer</title>}
 
-      for section <- ~w(hero-container about-me skills experience carousel interests) do
-        assert html =~ ~s(id="#{section}")
-      end
+      # Sections in this order.
+      positions =
+        for section <- ~w(hero-container about-me skills experience carousel interests contact) do
+          {pos, _} = :binary.match(html, ~s(id="#{section}"))
+          pos
+        end
+
+      assert positions == Enum.sort(positions)
+    end
+
+    test "the footer has the email but no phone number", %{conn: conn} do
+      html = conn |> get(~p"/") |> html_response(200)
+
+      assert html =~ ~s(href="mailto:tedmlopez@gmail.com")
+      refute html =~ "240-271-7135"
+      refute html =~ "tel:"
     end
 
     test "is a plain page with no LiveView", %{conn: conn} do
