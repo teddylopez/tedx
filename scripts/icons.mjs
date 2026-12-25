@@ -8,7 +8,8 @@
 // Usage (with `mix phx.server` running on port 4000), same setup as
 // scripts/og_images.mjs:
 //
-//   node scripts/icons.mjs
+//   node scripts/icons.mjs                     # the marker "ó" (live icon)
+//   ICON_FONT=bungee node scripts/icons.mjs    # the Bungee "ó" alternative
 
 import { chromium } from "playwright"
 import { writeFileSync } from "node:fs"
@@ -16,6 +17,7 @@ import { fileURLToPath } from "node:url"
 import path from "node:path"
 
 const base = process.env.BASE_URL || "http://localhost:4000"
+const font = process.env.ICON_FONT || "marker"
 const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../priv/static")
 
 // file name -> [variant, size]
@@ -33,7 +35,7 @@ const page = await browser.newPage({ viewport: { width: 512, height: 512 } })
 
 const sources = {}
 for (const variant of ["rounded", "square", "maskable"]) {
-  await page.goto(`${base}/dev/icon?variant=${variant}`, { waitUntil: "networkidle" })
+  await page.goto(`${base}/dev/icon?variant=${variant}&font=${font}`, { waitUntil: "networkidle" })
   await page.evaluate(() => document.fonts.ready)
   sources[variant] = await page.screenshot({ omitBackground: true })
 }

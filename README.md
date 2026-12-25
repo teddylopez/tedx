@@ -89,6 +89,7 @@ red) come from the dev-only page `/dev/icon` (`TedxWeb.IconController`, with
 `rounded`, `square`, and `maskable` variants). To change them, edit
 `lib/tedx_web/controllers/icon_html/icon.html.heex` and, with the dev server
 running, run `node scripts/icons.mjs` (same setup as the share cards above).
+A straight Bungee "ó" is also designed: `ICON_FONT=bungee node scripts/icons.mjs`.
 
 ## Deployment (fly.io)
 
