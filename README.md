@@ -71,6 +71,14 @@ npx playwright install chromium    # once
 node scripts/og_images.mjs
 ```
 
+## Icons
+
+The favicon and home-screen icons in `priv/static` (a cream marker "ó" on
+red) come from the dev-only page `/dev/icon` (`TedxWeb.IconController`, with
+`rounded`, `square`, and `maskable` variants). To change them, edit
+`lib/tedx_web/controllers/icon_html/icon.html.heex` and, with the dev server
+running, run `node scripts/icons.mjs` (same setup as the share cards above).
+
 ## Deployment (fly.io)
 
 The app runs on [fly.io](https://fly.io) as app `tedx` in region `iad`;

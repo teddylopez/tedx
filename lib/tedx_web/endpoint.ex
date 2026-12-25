@@ -27,8 +27,7 @@ defmodule TedxWeb.Endpoint do
     from: :tedx,
     gzip: not code_reloading?,
     only: TedxWeb.static_paths(),
-    only_matching: ~w(favicon apple-touch-icon android-chrome mstile safari-pinned-tab
-                      manifest browserconfig),
+    only_matching: ~w(favicon apple-touch-icon android-chrome icon-maskable manifest),
     raise_on_missing_only: code_reloading?
 
   # Code reloading can be explicitly enabled under the

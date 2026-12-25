@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; }
+      html, body { width: 512px; height: 512px; background: transparent; overflow: hidden; }
+      .icon { width: 512px; height: 512px; background: #ff1744;
+              display: flex; align-items: center; justify-content: center; }
+      .rounded { border-radius: 96px; }
+      .letter { font-family: "Permanent Marker", cursive; line-height: 1; color: #fffdf6;
+                text-shadow: #010606 14px 14px 0; }
+      .rounded .letter, .square .letter { font-size: 440px; transform: rotate(-6deg) translate(-10px, -24px); }
+      /* Maskable: keep the letter inside the central 80% safe zone. */
+      .maskable .letter { font-size: 330px; text-shadow: #010606 11px 11px 0;
+                          transform: rotate(-6deg) translate(-8px, -18px); }
+    </style>
+  </head>
+  <body>
+    <div class={["icon", @variant]}><span class="letter">ó</span></div>
+  </body>
+</html>

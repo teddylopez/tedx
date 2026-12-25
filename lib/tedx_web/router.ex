@@ -32,11 +32,13 @@ defmodule TedxWeb.Router do
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
 
-    # Link-preview cards, screenshotted into priv/static/images/og/ (see README).
+    # Link-preview cards and the site icon, screenshotted into priv/static
+    # by scripts/og_images.mjs and scripts/icons.mjs (see README).
     scope "/dev", TedxWeb do
       pipe_through :browser
 
       get "/og/:id", OgController, :show
+      get "/icon", IconController, :show
     end
   end
 end

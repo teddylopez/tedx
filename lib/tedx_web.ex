@@ -24,10 +24,9 @@ defmodule TedxWeb do
   # Top-level entries in priv/static that Plug.Static may serve. Anything not
   # listed here falls through to the router and 404s.
   def static_paths do
-    ~w(assets fonts images robots.txt manifest.json browserconfig.xml
-       favicon.ico favicon.png favicon-16x16.png favicon-32x32.png
-       apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png
-       mstile-150x150.png safari-pinned-tab.svg)
+    ~w(assets fonts images robots.txt manifest.json
+       favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png
+       android-chrome-192x192.png android-chrome-512x512.png icon-maskable-512x512.png)
   end
 
   def router do
