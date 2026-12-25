@@ -39,6 +39,7 @@ defmodule TedxWeb.Router do
 
       get "/og/:id", OgController, :show
       get "/icon", IconController, :show
+      get "/errors/:status", ErrorPreviewController, :show
     end
   end
 end

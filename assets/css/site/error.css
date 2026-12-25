@@ -1,0 +1,192 @@
+/* Styled 404 and 500 pages (TedxWeb.ErrorHTML), in the portfolio's
+   sticker-board look. Buttons reuse a.pill from project.css. */
+
+@layer components {
+  div.error-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 20px 48px;
+    overflow-x: clip;
+    color: var(--ink);
+    background: linear-gradient(250deg, rgb(242, 201, 76), rgb(242, 153, 74)) 0 0 / 600% 600%;
+    animation: 30s ease 0s infinite normal none running Fire;
+  }
+
+  a.error-brand {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: #000 3px 3px 0, #000 -1px -1px 0, #000 1px -1px 0, #000 -1px 1px 0;
+  }
+
+  main.error-card {
+    position: relative;
+    width: min(520px, 100%);
+    padding: 40px 36px 36px;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 10px 10px 0 var(--ink);
+    transform: rotate(-1.5deg);
+
+    @media screen and (max-width: 768px) {
+      padding: 32px 22px 28px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+  }
+
+  /* An old TV screen: static (404) or color bars (500), with scanlines and a
+     slowly rolling band. */
+  div.tv-screen {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 24px;
+    background: #111;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+
+    /* Scanlines and a dark vignette over the picture. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    /* The band of brighter picture that rolls down an old set. */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -30%;
+      z-index: 3;
+      height: 30%;
+      pointer-events: none;
+      background: linear-gradient(transparent, rgba(255, 255, 255, 0.12), transparent);
+      animation: tv-roll 4s linear infinite;
+    }
+  }
+
+  div.tv-picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Static: a noise texture, much bigger than the screen, jumping around. */
+  div.tv-static div.tv-picture {
+    inset: -100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+    background-size: 240px 240px;
+    filter: contrast(190%) brightness(1.1);
+    animation: tv-static 0.4s steps(1) infinite;
+  }
+
+  /* SMPTE-style color bars. */
+  div.tv-bars div.tv-picture {
+    background:
+      linear-gradient(90deg,
+        #2a2a2a 0 14.28%, #0000c0 0 28.57%, #2a2a2a 0 42.85%, #c000c0 0 57.14%,
+        #2a2a2a 0 71.42%, #00c0c0 0 85.71%, #c0c0c0 0) bottom / 100% 25% no-repeat,
+      linear-gradient(90deg,
+        #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%,
+        #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0) top / 100% 75% no-repeat;
+  }
+
+  p.tv-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    padding: 6px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    color: #fff;
+    background: #000;
+    transform: translate(-50%, -50%);
+
+    @media screen and (max-width: 768px) {
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+  }
+
+  @keyframes tv-static {
+    0% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -8%); }
+    20% { transform: translate(-12%, 4%); }
+    30% { transform: translate(7%, -14%); }
+    40% { transform: translate(-3%, 18%); }
+    50% { transform: translate(-14%, 7%); }
+    60% { transform: translate(12%, 0%); }
+    70% { transform: translate(0%, 12%); }
+    80% { transform: translate(3%, 25%); }
+    90% { transform: translate(-8%, 8%); }
+  }
+
+  @keyframes tv-roll {
+    to { top: 100%; }
+  }
+
+  p.error-tag {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgb(255, 23, 68);
+    transform: rotate(-2deg);
+  }
+
+  /* Same treatment as "View My Work" and the project titles. */
+  h1.error-heading {
+    margin-bottom: 18px;
+    font-family: "Permanent Marker", cursive;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.05;
+    color: rgb(255, 23, 68);
+    text-shadow:
+      #000 3px 3px 0,
+      #000 -1px -1px 0,
+      #000 1px -1px 0,
+      #000 -1px 1px 0,
+      #000 5px 5px 0;
+    transform: rotate(-3deg);
+    transform-origin: left center;
+
+    @media screen and (max-width: 768px) {
+      font-size: 40px;
+    }
+  }
+
+  p.error-text {
+    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  div.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
