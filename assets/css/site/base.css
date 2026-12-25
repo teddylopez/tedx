@@ -31,6 +31,10 @@
   :root {
     --ink: rgb(1, 6, 6);
     --red: rgb(255, 23, 68);
+    /* The red, deepened for small text on light backgrounds, where --red is
+       too faint to read comfortably (4.8:1 on white vs 3.8:1). Headlines,
+       buttons, and anything on black keep --red. */
+    --red-text: #e4002c;
     --paper: #fffdf6;
     --postit: #fff59d;
 

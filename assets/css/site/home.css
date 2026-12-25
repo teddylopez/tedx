@@ -21,6 +21,7 @@
   div.light {
     color: #101522;
     background: white;
+    --caption-color: var(--red-text);
 
     :is(h1, h2).header {
       color: #101522;
@@ -57,7 +58,7 @@
           grid-area: col1 / col1 / col1 / col1;
 
           p.caption {
-            color: rgb(255, 23, 68);
+            color: var(--caption-color, var(--red));
             font-size: 16px;
             line-height: 16px;
             font-weight: 700;
@@ -454,7 +455,7 @@
       font-weight: 700;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: rgb(255, 23, 68);
+      color: var(--red-text);
     }
 
     dd {
