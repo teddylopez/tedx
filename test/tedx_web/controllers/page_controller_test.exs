@@ -29,6 +29,15 @@ defmodule TedxWeb.PageControllerTest do
     assert html =~ ~r{src="/images/surfer[^"]*\.svg"[^>]*alt=""}
   end
 
+  test "the résumé is a timeline of every job and school", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200)
+    entries = length(Tedx.Experience.jobs()) + length(Tedx.Experience.education())
+
+    assert length(Regex.scan(~r/class="timeline-entry"/, html)) == entries
+    assert html =~ ~s(<p class="timeline-years">2021 – Present</p>)
+    assert html =~ ~s(<h2 class="timeline-title">Web Developer</h2>)
+  end
+
   test "the footer shows the current year", %{conn: conn} do
     html = conn |> get(~p"/") |> html_response(200)
 

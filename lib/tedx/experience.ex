@@ -44,17 +44,31 @@ defmodule Tedx.Experience do
       %{
         school: "Bloc",
         about: "Web Development Online Bootcamp",
-        timeline: "February 2017 - September 2017",
+        timeline: "February 2017 – September 2017",
         details:
           "Immersive full stack web development course. Built projects with Ruby on Rails, Angular, and React, including website analytics, APIs, and databases."
       },
       %{
         school: "Pennsylvania State University",
         about: "B.A. College of Communications, Minor in Business",
-        timeline: "August 2009 - May 2012",
+        timeline: "August 2009 – May 2012",
         details: ""
       }
     ]
+  end
+
+  @doc """
+  The years of a timeline like `"June 2018 – November 2020"`, for the left
+  column of the résumé: `"2018 – 2020"`, `"2021 – Present"`, or `"2017"`
+  when it starts and ends in the same year.
+  """
+  def years(timeline) do
+    case Regex.scan(~r/\d{4}|Present/, timeline) |> List.flatten() do
+      [same, same] -> same
+      [from, to] -> "#{from} – #{to}"
+      [only] -> only
+      _ -> timeline
+    end
   end
 
   @doc "Courses, grouped for the Training list on the home page."
