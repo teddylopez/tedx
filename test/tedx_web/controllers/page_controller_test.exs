@@ -38,6 +38,14 @@ defmodule TedxWeb.PageControllerTest do
     assert html =~ ~s(<h2 class="timeline-title">Web Developer</h2>)
   end
 
+  test "the hero video has no src, so phones don't download it", %{conn: conn} do
+    html = conn |> get(~p"/") |> html_response(200)
+    [video] = Regex.run(~r{<video[^>]*>}, html)
+
+    assert video =~ ~r{data-src="https://[^"]+"}
+    refute video =~ ~r{\ssrc=}
+  end
+
   test "the footer shows the current year", %{conn: conn} do
     html = conn |> get(~p"/") |> html_response(200)
 

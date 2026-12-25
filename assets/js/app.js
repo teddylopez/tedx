@@ -7,6 +7,7 @@ import { initNavbar, initMobileMenu, initHashScroll } from "./navbar"
 import { initFlash } from "./flash"
 import { initContactForm } from "./contact"
 import { initAnalyticsOptOut } from "./analytics"
+import { initHeroVideo } from "./hero"
 
 initAnalyticsOptOut()
 initNavbar()
@@ -14,3 +15,4 @@ initMobileMenu()
 initHashScroll()
 initFlash()
 initContactForm()
+initHeroVideo()
