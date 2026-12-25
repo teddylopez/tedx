@@ -38,9 +38,10 @@ Headlines use Bungee and body text IBM Plex Mono, self-hosted from
 `priv/static/fonts` (latin subset, SIL Open Font License). Both are set once,
 as `--font-display` and `--font-body` in `assets/css/site/base.css`.
 
-To try other pairings, run the dev server: a font panel on every page
-switches the whole site between candidates (`TedxWeb.FontPreview`), and
-`/dev/fonts` shows them side by side. To adopt one, self-host its files and
+To try other pairings, run the dev server and add `?fonts=on` to any URL: a
+font panel then switches the whole site between candidates
+(`TedxWeb.FontPreview`) until you close it, and `/dev/fonts` shows them side
+by side. To adopt one, self-host its files and
 update the two variables; then regenerate the share cards.
 
 ## Contact form

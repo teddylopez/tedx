@@ -36,12 +36,6 @@
       crossorigin
     />
     <link rel="stylesheet" href={~p"/assets/app.css"} />
-    <%!-- Dev-only font switcher (TedxWeb.FontPreview); never rendered in production. --%>
-    <link
-      :if={TedxWeb.FontPreview.enabled?()}
-      href={TedxWeb.FontPreview.google_fonts_url()}
-      rel="stylesheet"
-    />
     <script defer type="text/javascript" src={~p"/assets/app.js"}>
     </script>
     <%!-- Umami analytics (cookie-free). Only rendered when UMAMI_WEBSITE_ID is set. --%>
@@ -55,6 +49,7 @@
   </head>
   <body>
     {@inner_content}
+    <%!-- Dev-only font switcher (TedxWeb.FontPreview), hidden until ?fonts=on; never rendered in production. --%>
     <TedxWeb.FontPreview.panel :if={TedxWeb.FontPreview.enabled?()} />
   </body>
 </html>

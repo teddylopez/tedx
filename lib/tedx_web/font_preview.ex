@@ -8,7 +8,8 @@ defmodule TedxWeb.FontPreview do
   `--font-display`, `--font-body`, `--display-weight`, and `--display-style`
   CSS variables (see assets/css/site/base.css). The choice is kept in
   localStorage, and `?font=<key>` in any URL selects a pairing (`?tilt=on`
-  tilts the headlines). `/dev/fonts` shows them side by side.
+  tilts the headlines). The picker stays hidden until `?fonts=on`.
+  `/dev/fonts` shows the pairings side by side.
   """
   use Phoenix.Component
 
@@ -112,11 +113,17 @@ defmodule TedxWeb.FontPreview do
       Enum.map_join(families, "&", &"family=#{&1}") <> "&display=swap"
   end
 
-  @doc "The floating picker. Rendered by the root layout when enabled."
+  @doc """
+  The floating picker. Rendered by the root layout when enabled, but hidden
+  until turned on with `?fonts=on` (or `?font=<key>` / `?tilt=on`); its ×
+  button (or `?fonts=off`) hides it again. While hidden, the site shows its
+  real fonts and the candidate fonts aren't downloaded.
+  """
   def panel(assigns) do
     assigns =
       assign(assigns,
         options: Enum.map(@pairings, &{&1.label, &1.key}),
+        fonts_url: google_fonts_url(),
         data:
           Jason.encode!(
             Enum.map(@pairings, &Map.take(&1, [:key, :display, :body, :weight, :style]))
@@ -126,10 +133,21 @@ defmodule TedxWeb.FontPreview do
     ~H"""
     <div
       id="font-preview"
+      hidden
       data-pairings={@data}
+      data-fonts-url={@fonts_url}
       style="position:fixed;left:16px;bottom:16px;z-index:1000;padding:10px 12px;background:#010606;color:#fff;font:12px/1.4 -apple-system,Helvetica,sans-serif;border:2px solid #ff1744;border-radius:10px;box-shadow:4px 4px 0 #ff1744"
     >
-      <label style="display:block;margin-bottom:6px;font-weight:700;letter-spacing:1px">
+      <button
+        type="button"
+        id="font-preview-close"
+        title="Hide (bring it back with ?fonts=on)"
+        aria-label="Hide font preview"
+        style="position:absolute;top:4px;right:6px;padding:0 4px;background:none;border:0;color:#fff;font:16px/1 -apple-system,Helvetica,sans-serif;cursor:pointer"
+      >
+        ×
+      </button>
+      <label style="display:block;margin-bottom:6px;padding-right:20px;font-weight:700;letter-spacing:1px">
         FONT PREVIEW <span style="opacity:.6;font-weight:400">(dev only)</span>
       </label>
       <select
@@ -147,44 +165,58 @@ defmodule TedxWeb.FontPreview do
       (() => {
         const panel = document.getElementById("font-preview")
         const select = document.getElementById("font-preview-select")
+        const tilt = document.getElementById("font-preview-tilt")
+        const root = document.documentElement.style
         const pairings = JSON.parse(panel.dataset.pairings)
         const KEY = "font-preview"
 
-        // ?font=<key> picks a pairing, then is removed from the address bar.
+        // ?fonts=on|off, ?font=<key> and ?tilt=on|off are saved, then removed
+        // from the address bar. Choosing a font or tilt also turns the panel on.
         const url = new URL(window.location.href)
-        if (url.searchParams.has("font")) {
-          localStorage.setItem(KEY, url.searchParams.get("font"))
-          url.searchParams.delete("font")
-          history.replaceState(null, "", url)
+        const params = { fonts: KEY + "-on", font: KEY, tilt: KEY + "-tilt" }
+        for (const [param, storageKey] of Object.entries(params)) {
+          if (!url.searchParams.has(param)) continue
+          localStorage.setItem(storageKey, url.searchParams.get(param))
+          if (param !== "fonts") localStorage.setItem(KEY + "-on", "on")
+          url.searchParams.delete(param)
         }
+        history.replaceState(null, "", url)
 
         const vars = { "--font-display": "display", "--font-body": "body",
                        "--display-weight": "weight", "--display-style": "style" }
+        const reset = () => [...Object.keys(vars), "--headline-tilt"].forEach((n) => root.removeProperty(n))
+
+        panel.querySelector("#font-preview-close").addEventListener("click", () => {
+          localStorage.setItem(KEY + "-on", "off")
+          panel.hidden = true
+          reset()
+        })
+
+        // Hidden (the default): leave the site's own fonts alone.
+        if (localStorage.getItem(KEY + "-on") !== "on") return
+
+        const link = document.createElement("link")
+        link.rel = "stylesheet"
+        link.href = panel.dataset.fontsUrl
+        document.head.append(link)
+        panel.hidden = false
+
         const apply = (key) => {
           const pairing = pairings.find((p) => p.key === key) || pairings[0]
-          const root = document.documentElement.style
           for (const [name, field] of Object.entries(vars)) {
             pairing[field] ? root.setProperty(name, pairing[field]) : root.removeProperty(name)
           }
           select.value = pairing.key
           localStorage.setItem(KEY, pairing.key)
         }
-
         select.addEventListener("change", () => apply(select.value))
         apply(localStorage.getItem(KEY))
 
         // Headline tilt: checked sets --headline-tilt to 1 (the site default is straight).
-        const tilt = document.getElementById("font-preview-tilt")
         const applyTilt = (on) => {
-          on ? document.documentElement.style.setProperty("--headline-tilt", "1")
-             : document.documentElement.style.removeProperty("--headline-tilt")
+          on ? root.setProperty("--headline-tilt", "1") : root.removeProperty("--headline-tilt")
           tilt.checked = on
           localStorage.setItem(KEY + "-tilt", on ? "on" : "off")
-        }
-        if (url.searchParams.has("tilt")) {
-          localStorage.setItem(KEY + "-tilt", url.searchParams.get("tilt"))
-          url.searchParams.delete("tilt")
-          history.replaceState(null, "", url)
         }
         tilt.addEventListener("change", () => applyTilt(tilt.checked))
         applyTilt(localStorage.getItem(KEY + "-tilt") === "on")
