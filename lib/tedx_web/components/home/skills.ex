@@ -8,7 +8,7 @@ defmodule TedxWeb.Home.Skills do
         <div class="inner-content">
           <div class="text-box">
             <p class="caption">Skills</p>
-            <h2 class="header">TECHNICAL SKILLS</h2>
+            <h2 class="header">THE STACK</h2>
             <dl class="details skills-list">
               <div>
                 <dt>Languages &amp; frameworks</dt>
@@ -23,12 +23,6 @@ defmodule TedxWeb.Home.Skills do
                 </dd>
               </div>
             </dl>
-          </div>
-          <div class="image-box">
-            <div class="image-wrapper">
-              <%!-- Decorative: empty alt so screen readers skip it. --%>
-              <img src={~p"/images/mission_impossible.svg"} alt="" />
-            </div>
           </div>
         </div>
       </div>

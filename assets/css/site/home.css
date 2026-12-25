@@ -72,7 +72,7 @@
             font-style: var(--display-style, normal);
             transform: rotate(calc(var(--headline-tilt, 1) * -4deg));
             margin-bottom: 24px;
-            /* Scales down on small phones so long words like TECHNICAL fit. */
+            /* Scales down on small phones so long headings fit. */
             font-size: clamp(32px, 10vw, 48px);
             line-height: 1.1;
             font-weight: var(--display-weight, 600);
@@ -124,17 +124,50 @@
     }
   }
 
+  /* Skills: no illustration. Heading on the left, the list on the right;
+     stacked on narrow screens. The section is only as tall as its content. */
   #skills {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
+    padding: clamp(64px, 9vw, 120px) 0;
 
     div.inner-content {
-      grid-template-areas: "col2 col1";
+      display: block;
+      max-width: 1000px;
+      margin: 0 auto;
     }
-    @media screen and (max-width: 900px) {
-      div.inner-content {
-        grid-template-areas: "col1" "col2";
+
+    div.text-box {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      column-gap: 72px;
+      align-items: start;
+      margin-bottom: 0;
+
+      p.caption {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      h2.header {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      dl.skills-list {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        max-width: none;
+        margin-bottom: 0;
+        font-size: 20px;
+        line-height: 30px;
+      }
+
+      @media screen and (max-width: 900px) {
+        display: block;
+
+        dl.skills-list {
+          font-size: 18px;
+          line-height: 26px;
+        }
       }
     }
   }

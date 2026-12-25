@@ -38,7 +38,6 @@ defmodule TedxWeb.PageControllerTest do
     html = conn |> get(~p"/") |> html_response(200)
 
     assert html =~ ~s(alt="Ted López with the Washington Nationals' 2019 World Series trophy")
-    assert html =~ ~r{src="/images/mission_impossible[^"]*\.svg"[^>]*alt=""}
     assert html =~ ~r{src="/images/surfer[^"]*\.svg"[^>]*alt=""}
   end
 
@@ -56,7 +55,7 @@ defmodule TedxWeb.PageControllerTest do
 
     assert Regex.scan(~r/<h1[ >]/, html) |> length() == 1
     assert html =~ ~s(<h1 class="header">TED LÓPEZ</h1>)
-    assert html =~ ~s(<h2 class="header">TECHNICAL SKILLS</h2>)
+    assert html =~ ~s(<h2 class="header">THE STACK</h2>)
     assert html =~ ~s(<h2 class="header">Contact Me</h2>)
   end
 
