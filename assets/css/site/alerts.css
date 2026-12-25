@@ -4,30 +4,39 @@
  */
 
 @layer components {
+  /* Flash messages and notices as sticky notes, like the portfolio pages.
+     Click to dismiss (assets/js/flash.js). */
   .alert {
-    cursor: pointer;
-    top: 80px;
-    left: 0;
     position: fixed;
+    top: 96px;
+    left: 50%;
     z-index: 20;
-    width: 100%;
+    width: min(420px, calc(100% - 32px));
+    padding: 14px 18px;
+    font-size: 15px;
+    line-height: 1.5;
     text-align: center;
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    cursor: pointer;
+    transform: translateX(-50%) rotate(-1.5deg);
+    animation: note-drop 0.25s ease-out;
   }
 
   .alert-info {
-    color: #31708f;
-    background-color: #d9edf7;
-    border-color: #bce8f1;
+    background: var(--postit);
   }
 
   .alert-danger {
-    color: #a94442;
-    background-color: #f2dede;
-    border-color: #ebccd1;
+    background: #ffc9d2;
+  }
+
+  @keyframes note-drop {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-12px) rotate(-1.5deg);
+    }
   }
 
   .invalid-feedback {
